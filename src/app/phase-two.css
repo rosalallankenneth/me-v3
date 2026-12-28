@@ -1,35 +1,78 @@
-.credential em {
-  font-style: normal;
-  font-size: clamp(0.83rem, 1.02vw, 1.45rem);
-  color: var(--aqua);
-  margin-top: 1.45dvh;
-  line-height: 1.25;
-  position: relative;
-}
-.credential em:after {
-  content: " ›";
-  font-weight: 600;
-  display: inline-block;
-  margin-left: 0.36em;
-  transition: translate 0.2s;
-}
-.credential em:before {
-  content: "";
+.profile-actions {
   position: absolute;
-  bottom: -0.3em;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: var(--aqua);
-  transform: scaleX(0.2);
-  opacity: 0.55;
-  transition: transform 0.35s var(--ease);
+  left: 50%;
+  top: 65%;
+  translate: -50% -50%;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.6rem, 1vw, 1.4rem);
 }
-.credential:is(:hover, :focus-visible, :active) em:before {
-  transform: scaleX(1);
+.profile-actions .action {
+  position: relative;
+  left: auto;
+  top: auto;
+  translate: none;
+  white-space: nowrap;
+  gap: 0.9em;
 }
-.credential:is(:hover, :focus-visible, :active) em:after {
-  translate: 4px;
+.profile-actions .primary {
+  color: #031a26;
+  font-weight: 660;
+  text-shadow: none;
+  filter: drop-shadow(0 0 10px #16d9ff36);
+}
+.profile-actions .primary:after {
+  background: linear-gradient(115deg, #8efaff, #43deed);
+}
+.profile-actions .primary:is(:hover, :focus-visible):after {
+  background-color: #86fcff;
+}
+.profile-actions .primary:is(:hover, :focus-visible) svg {
+  transform: translateX(4px);
+}
+.profile-actions .secondary:after {
+  background-color: #052234;
+}
+.profile-actions .secondary:is(:hover, :focus-visible) svg {
+  transform: translateY(-2px);
+}
+.credential:is(:hover, :focus-visible, :active) {
+  color: var(--aqua);
+}
+.credential:is(:hover, :focus-visible, :active) span {
+  color: white;
+}
+@media (max-aspect-ratio: 1/1) {
+  .profile-actions {
+    top: 74%;
+  }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .profile-actions {
+    top: 79%;
+    width: 100%;
+    justify-content: center;
+  }
+  .profile-actions .action {
+    letter-spacing: 0.08em;
+    padding: 0 1.25em;
+    gap: 0.65em;
+  }
+}
+@media (max-width: 360px) and (orientation: portrait) {
+  .profile-actions .action {
+    padding: 0 0.9em;
+    gap: 0.5em;
+  }
+}
+@media (max-height: 620px) and (orientation: landscape) {
+  .profile-actions {
+    top: 70%;
+  }
+  .profile-actions .action {
+    font-size: 0.75rem;
+    padding: 0 1.2em;
+  }
 }
 .credential svg {
   transition: transform 0.28s var(--ease);
@@ -321,9 +364,6 @@
   .index {
     gap: 10px;
   }
-  .credential em {
-    font-size: 0.8rem;
-  }
   .stage {
     width: 82vw;
   }
@@ -359,24 +399,8 @@
   }
 }
 @media (max-width: 700px) and (orientation: portrait) {
-  .profile .action {
-    top: 81%;
-  }
-  .credential em {
-    margin-top: 0.8dvh;
-    font-size: clamp(0.77rem, 3.25vw, 0.95rem);
-    max-width: 83%;
-    text-wrap: balance;
-  }
   .credential {
     justify-content: flex-start;
-  }
-  .credential em:after {
-    content: "›";
-    position: absolute;
-    top: 50%;
-    right: -0.65em;
-    transform: translateY(-50%);
   }
   .credentials {
     top: 62%;
@@ -472,14 +496,9 @@
   .profile .identity {
     top: 34%;
   }
-  .credential span {
-    display: none;
-  }
+
   .profile .credentials {
     top: 58%;
-  }
-  .profile .action {
-    top: 78%;
   }
   .profile .credential svg {
     width: 18px;
@@ -553,12 +572,6 @@
   }
 }
 @media (max-width: 740px) and (orientation: landscape) {
-  .credential em {
-    font-size: 0.74rem;
-  }
-  .credential span {
-    display: none;
-  }
   .credential strong {
     font-size: 0.81rem;
   }

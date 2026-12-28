@@ -17,6 +17,22 @@ try {
   await page.locator(".back").click();
   await page.locator(".archive").waitFor();
   assert.equal(new URL(page.url()).hash, "#projects");
+  await page.locator(".posters a").first().focus();
+  for (const [key, index] of [
+    ["ArrowRight", 1],
+    ["ArrowDown", 4],
+    ["ArrowLeft", 3],
+    ["ArrowUp", 0],
+    ["ArrowLeft", 2],
+  ]) {
+    await page.keyboard.press(key);
+    assert.ok(
+      await page
+        .locator(".posters a")
+        .nth(index)
+        .evaluate((el) => document.activeElement === el),
+    );
+  }
   for (const id of [
     "red-tide",
     "workout-journal",
@@ -58,6 +74,20 @@ try {
   await page.keyboard.press("Escape");
   await page.locator(".archive").waitFor();
   await page.locator(".menu-trigger").click();
+  assert.deepEqual(
+    await page
+      .locator("nav a")
+      .evaluateAll((links) => links.map((link) => link.hash)),
+    [
+      "#profile",
+      "#projects",
+      "#experience",
+      "#education",
+      "#skills",
+      "#contact",
+    ],
+  );
+  await page.keyboard.press("ArrowDown");
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
   await page.locator(".contact-view").waitFor();

@@ -3,57 +3,94 @@ import { projects, type Project } from "@/content/projects";
 import { openProject } from "@/hud/Navigation";
 import { Glyph } from "@/hud/Glyph";
 import { ProjectDetail } from "./ProjectDetail";
-import { Layers } from "@/hud/Optics";
+import { ProjectCover } from "@/hud/ProjectCover";
+import type { KeyboardEvent } from "react";
+
+function browse(event: KeyboardEvent<HTMLDivElement>) {
+  if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  const rows = Array.from(
+    event.currentTarget.querySelectorAll(".posters"),
+    (row) => Array.from(row.querySelectorAll("a")),
+  );
+  const target = event.target as HTMLAnchorElement;
+  const r = rows.findIndex((row) => row.includes(target));
+  if (r < 0) return;
+  const col = rows[r].indexOf(target);
+  let next: HTMLAnchorElement | undefined;
+  switch (event.key) {
+    case "ArrowLeft":
+      next = rows[r].at(col - 1);
+      break;
+    case "ArrowRight":
+      next = rows[r][(col + 1) % rows[r].length];
+      break;
+    case "ArrowDown":
+    case "ArrowUp": {
+      const row = rows[r + (event.key === "ArrowDown" ? 1 : -1)];
+      if (row) next = row[Math.min(col, row.length - 1)];
+      break;
+    }
+    default:
+      return;
+  }
+  event.preventDefault();
+  next?.focus({ preventScroll: true });
+}
 
 function Archive() {
   return (
     <div className="archive stage">
-      <h1>Project archive</h1>
-      <div className="catalogue">
+      <h1 className="sr-only">Project archive</h1>
+      <div className="catalogue" onKeyDown={browse}>
         {(["Professional", "Personal"] as const).map((category) => {
           const group = projects.filter((item) => item.category === category);
           return (
-            <div key={category} className="shelf">
-              <h2 className="annotation">
+            <section
+              key={category}
+              className="shelf"
+              aria-labelledby={category}
+            >
+              <h2 id={category}>
                 {category} projects <span>{group.length}</span>
+                {category === "Professional" && (
+                  <small>
+                    <Glyph name="lock" size={13} />
+                    Confidential
+                  </small>
+                )}
               </h2>
-              {group.map((item) => (
-                <a
-                  key={item.id}
-                  data-project={item.id}
-                  href={"#projects/" + item.id}
-                  onClick={(event) => {
-                    if (
-                      event.metaKey ||
-                      event.ctrlKey ||
-                      event.altKey ||
-                      event.shiftKey
-                    )
-                      return;
-                    event.preventDefault();
-                    openProject(item.id);
-                  }}
-                >
-                  <i className="pin" aria-hidden="true" />
-                  <span>{item.title}</span>
-                  {item.category === "Professional" ? (
-                    <Glyph name="lock" size={15} />
-                  ) : item.status === "In progress" ? (
-                    <small>{item.status}</small>
-                  ) : null}
-                  <Glyph name="next" size={17} />
-                </a>
-              ))}
-            </div>
+              <div className="posters">
+                {group.map((item) => (
+                  <a
+                    key={item.id}
+                    data-project={item.id}
+                    href={"#projects/" + item.id}
+                    onClick={(event) => {
+                      if (
+                        event.metaKey ||
+                        event.ctrlKey ||
+                        event.altKey ||
+                        event.shiftKey
+                      )
+                        return;
+                      event.preventDefault();
+                      openProject(item.id);
+                    }}
+                  >
+                    <i className="pin" aria-hidden="true" />
+                    <ProjectCover id={item.id} />
+                    <span>{item.title}</span>
+                    {item.status === "In progress" && (
+                      <small>{item.status}</small>
+                    )}
+                    <Glyph name="next" size={17} />
+                  </a>
+                ))}
+              </div>
+            </section>
           );
         })}
-        <div className="hub" aria-hidden="true">
-          <Layers />
-        </div>
       </div>
-      <p className="key">
-        <Glyph name="lock" size={14} /> Professional projects are confidential
-      </p>
     </div>
   );
 }

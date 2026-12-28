@@ -92,7 +92,7 @@ async function record() {
   await click(".academic-copy button", 850);
   await click(".menu-trigger", 850);
   await click("nav a[href='#projects']");
-  await click(".shelf a:first-of-type >> nth=0");
+  await click(".posters a[data-project='workforce-operations-platform']");
   await click(".case .choices button:last-child", 820);
   await click(".back");
   await click("[data-project='red-tide']");
@@ -102,7 +102,8 @@ async function record() {
   }
   await click(".back");
   await click(".menu-trigger", 600);
-  await click("nav a[href='#contact']");
+  await click("nav a[href='#profile']");
+  await click(".profile-actions .secondary");
   await page.waitForTimeout(820);
   await context.close();
   await video.saveAs(dir + "portfolio-tour.webm");

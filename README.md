@@ -1,6 +1,8 @@
 # Portfolio V3 · Phase 2
 
-Allan Kenneth Rosal’s local portfolio now includes [Profile](http://127.0.0.1:3001/#profile), [Experience](http://127.0.0.1:3001/#experience), [Education](http://127.0.0.1:3001/#education), [Projects](http://127.0.0.1:3001/#projects), [Skills](http://127.0.0.1:3001/#skills) and [Contact](http://127.0.0.1:3001/#contact).
+Allan Kenneth Rosal’s local portfolio includes [Profile](http://127.0.0.1:3001/#profile), [Projects](http://127.0.0.1:3001/#projects), [Experience](http://127.0.0.1:3001/#experience), [Education](http://127.0.0.1:3001/#education), [Skills](http://127.0.0.1:3001/#skills) and [Contact](http://127.0.0.1:3001/#contact).
+
+Profile highlights Projects and Contact. The experience and honors readouts also open their respective sections. Projects has one row of professional covers and one row of personal covers. With a cover focused, use the arrow keys to move between covers and Enter to open details. Escape returns to the selected cover. Tab out of the grid to use the section shortcuts again.
 
 ## Local review
 

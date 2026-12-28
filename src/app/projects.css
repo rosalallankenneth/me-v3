@@ -1,99 +1,319 @@
-.project-stage {
-  height: 100%;
-}
-.archive {
-  width: min(78vw, 1420px);
+.archive.stage {
   top: 43%;
+  width: min(76vw, 1360px);
+  --gap: clamp(12px, 1.22vw, 26px);
+  --poster-height: clamp(130px, 19dvh, 260px);
 }
 .catalogue {
   display: grid;
-  grid-template-columns: 1fr 22% 1fr;
-  align-items: center;
-  margin: 5dvh 0;
-  gap: 1.6vw;
-}
-.hub {
-  grid-area: 1/2;
-  position: relative;
-}
-.hub .layers {
-  width: 100%;
-  animation: settle 0.65s var(--ease);
-}
-.hub:before {
-  content: "";
-  position: absolute;
-  height: 1px;
-  background: var(--aqua);
-  left: -1.6vw;
-  right: -1.6vw;
-  top: 50%;
-  opacity: 0.5;
-  animation: extend 0.68s var(--ease);
-}
-.shelf {
-  text-align: left;
-  position: relative;
-}
-.shelf:after {
-  position: absolute;
-  content: "";
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: linear-gradient(transparent, #4ccae6, transparent);
-  right: 0;
-}
-.shelf + .shelf:after {
-  left: 0;
+  gap: 3.5dvh;
 }
 .shelf h2 {
-  padding: 0.85em 1em;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  font-size: clamp(0.75rem, 1vw, 1.1rem);
+  gap: 0.7em;
+  text-align: left;
+  font-weight: 560;
+  text-transform: uppercase;
+  font-size: clamp(1rem, 1.4vw, 1.8rem);
+  letter-spacing: 0.085em;
+  line-height: 1.3;
+  margin-bottom: 1.35dvh;
 }
-.shelf a {
+.shelf h2:after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--rule), #2d849835);
+}
+.shelf h2 span,
+.shelf small {
+  font: 400 clamp(0.72rem, 0.88vw, 1rem)/1.4 var(--mono);
+  color: var(--aqua);
+}
+.shelf h2 span {
+  border-left: 1px solid var(--rule);
+  padding-left: 0.8em;
+}
+.shelf h2 small {
+  order: 2;
   display: flex;
   align-items: center;
-  min-height: 52px;
-  padding: 0.65em 0.85em;
-  gap: 0.65em;
+  gap: 0.55em;
+  color: #abc5d4;
+  letter-spacing: 0.07em;
+  text-transform: none;
+}
+.posters {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--gap);
+}
+.posters a {
+  --ink: #59efff;
+  --panel: polygon(
+    12px 0,
+    100% 0,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    0 100%,
+    0 12px
+  );
+  height: var(--poster-height);
+  isolation: isolate;
   position: relative;
-  border-top: 1px solid var(--rule);
-  font-size: clamp(1rem, 1.34vw, 1.8rem);
-  background: linear-gradient(90deg, transparent, #0e61752e);
-  transition: background-color 0.2s;
-  line-height: 1.32;
+  display: flex;
+  align-items: center;
+  align-self: start;
+  justify-content: flex-start;
+  gap: 0.65em;
+  padding: calc(var(--poster-height) * 0.64) 1.15em 0;
+  text-align: left;
+  font-size: clamp(1rem, 1.25vw, 1.6rem);
+  line-height: 1.22;
+  font-weight: 550;
+  transition:
+    transform 0.32s var(--ease),
+    filter 0.3s;
 }
-.shelf + .shelf a {
-  background: linear-gradient(90deg, #0e61752e, transparent);
+.posters a[data-project="dental-eligibility-forms"] {
+  --ink: #78ffce;
 }
-.shelf a:last-child {
-  border-bottom: 1px solid var(--rule);
+.posters a[data-project="reports-dashboard"] {
+  --ink: #a2aaff;
 }
-.shelf a:before {
+.posters a[data-project="workout-journal"] {
+  --ink: #ffbc6c;
+}
+.posters a[data-project="red-tide"] {
+  --ink: #ff789d;
+}
+.posters a:before,
+.cover {
   content: "";
   position: absolute;
-  inset: auto 0 -1px;
-  background: var(--aqua);
-  height: 1px;
-  transform-origin: right;
-  transform: scaleX(0);
-  transition: transform 0.3s;
+  inset: 0;
+  clip-path: var(--panel);
+  z-index: -2;
+  background: color-mix(in srgb, var(--ink) 46%, #071523);
+  transition: background-color 0.26s;
 }
-.shelf + .shelf a:before {
-  transform-origin: left;
+.cover {
+  inset: 1px;
+  z-index: -1;
+  overflow: hidden;
+  color: var(--ink);
+  background:
+    radial-gradient(
+      ellipse at 50% 34%,
+      color-mix(in srgb, var(--ink) 26%, transparent),
+      transparent 75%
+    ),
+    #04101e;
 }
-.shelf a:is(:hover, :focus-visible, :focus, :active):before {
-  transform: scaleX(1);
+.cover:before,
+.cover:after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
-.shelf a:is(:hover, :focus-visible, :focus, :active) {
-  background-color: #0b607948;
+.cover:before {
+  background-image:
+    linear-gradient(currentColor 1px, transparent 1px),
+    linear-gradient(90deg, currentColor 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.07;
 }
-.shelf a span {
+.cover:after {
+  background:
+    linear-gradient(transparent 43%, #03101ee8 73%, #030c18f5),
+    repeating-linear-gradient(transparent 0 3px, #03132730 3px 4px);
+}
+.cover svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 75%;
+  overflow: visible;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--ink) 45%, transparent));
+  transition: transform 0.45s var(--ease);
+}
+.cover svg > g {
+  animation: drift 5s ease-in-out alternate infinite;
+}
+.posters a:nth-child(2) .cover svg > g {
+  animation-delay: -2s;
+}
+.posters a:nth-child(3) .cover svg > g {
+  animation-delay: -4s;
+}
+.posters a span {
   flex: 1;
+  animation: unfold 0.48s var(--ease);
+}
+.posters a > svg {
+  color: var(--aqua);
+  transition: translate 0.2s;
+}
+.posters a small {
+  color: #ffda93;
+}
+.posters a:is(:hover, :focus, :active) {
+  z-index: 3;
+  transform: scale(1.035);
+  filter: drop-shadow(0 6px 14px #00101c);
+  text-shadow: none;
+}
+.posters a:is(:hover, :focus, :active):before {
+  background: var(--ink);
+}
+.posters a:is(:hover, :focus, :active) .pin {
+  background: var(--aqua);
+}
+.posters a:is(:hover, :focus, :active) .cover svg {
+  transform: scale(1.12);
+}
+.posters a:is(:hover, :focus, :active) > svg {
+  translate: 3px;
+}
+.posters a:active {
+  transform: scale(0.99);
+}
+@media (prefers-reduced-motion: reduce) {
+  .posters a:is(:hover, :focus, :active),
+  .posters a:is(:hover, :focus, :active) .cover svg {
+    transform: none;
+  }
+}
+.posters a .pin {
+  width: 8px;
+}
+@media (max-width: 1000px) {
+  .archive.stage {
+    width: 84vw;
+  }
+  .posters a {
+    font-size: 0.95rem;
+    padding-inline: 0.7em;
+    gap: 0.45em;
+  }
+  .posters a > svg {
+    display: none;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .archive.stage {
+    --poster-height: min(20dvh, 28vw);
+    top: 44%;
+  }
+  .posters a {
+    justify-content: center;
+    text-align: center;
+    padding-top: calc(var(--poster-height) * 0.6);
+  }
+  .posters .pin {
+    position: absolute;
+    top: 11px;
+    left: 11px;
+  }
+  .posters a small {
+    position: absolute;
+    top: 7px;
+    right: 9px;
+  }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .archive.stage {
+    width: 100%;
+    --gap: clamp(5px, 1.8vw, 12px);
+    --poster-height: clamp(118px, 22dvh, 220px);
+    top: 45%;
+  }
+  .shelf h2 {
+    font-size: clamp(0.84rem, 3.7vw, 1.12rem);
+    letter-spacing: 0.04em;
+    gap: 0.48em;
+  }
+  .shelf h2 small {
+    letter-spacing: 0;
+    font-size: 0.66rem;
+    gap: 3px;
+  }
+  .shelf h2 span {
+    padding-left: 0.5em;
+    font-size: 0.7rem;
+  }
+  .posters a {
+    padding: calc(var(--poster-height) * 0.5) 0.19em 0;
+    font-size: clamp(0.81rem, 3.61vw, 1.04rem);
+  }
+  .posters .cover svg {
+    height: 53%;
+    width: 95%;
+    left: 2.5%;
+    top: 4%;
+  }
+  .posters .cover:after {
+    background: linear-gradient(transparent 38%, #03101ee8 62%);
+  }
+  .posters a small {
+    top: auto;
+    right: auto;
+    bottom: 8%;
+    font-size: 0.67rem;
+  }
+  .posters .pin {
+    width: 6px;
+  }
+  .shelf:last-child a {
+    font-size: clamp(0.9rem, 4vw, 1.2rem);
+  }
+}
+@media (max-height: 620px) and (orientation: landscape) {
+  .archive.stage {
+    --poster-height: 25dvh;
+    top: 49%;
+    width: 87vw;
+    --gap: 1.2vw;
+  }
+  .catalogue {
+    gap: 3dvh;
+  }
+  .shelf h2 {
+    font-size: 0.87rem;
+    margin-bottom: 1.5dvh;
+  }
+  .posters a {
+    font-size: 0.84rem;
+    padding: calc(var(--poster-height) * 0.54) 0.55em 0;
+  }
+  .posters a > svg {
+    display: none;
+  }
+  .cover svg {
+    height: 63%;
+  }
+  .cover:after {
+    background: linear-gradient(transparent 30%, #03101ee8 62%);
+  }
+}
+@media (max-height: 420px) and (orientation: landscape) {
+  .posters a {
+    font-size: 0.8rem;
+  }
+  .posters a small {
+    font-size: 0.68rem;
+  }
+  .posters .pin {
+    width: 6px;
+  }
+  .posters a:first-child {
+    line-height: 1.1;
+  }
+}
+.project-stage {
+  height: 100%;
 }
 .pin {
   width: 10px;
@@ -105,26 +325,9 @@
   box-shadow: 0 0 10px #4befff77;
   z-index: 2;
 }
-.shelf a:is(:hover, :focus, :active) .pin,
 .case .pin {
   background: var(--aqua);
 }
-.shelf small {
-  color: #ffda93;
-  font-size: 0.76em;
-}
-.shelf a svg:last-child {
-  color: var(--aqua);
-  transition: translate 0.2s;
-}
-.shelf a:is(:hover, :focus) svg:last-child {
-  translate: 3px;
-}
-.shelf a span,
-.shelf h2 {
-  animation: unfold 0.47s var(--ease);
-}
-.key,
 .back,
 .media-controls,
 .media-controls > button {
@@ -132,11 +335,6 @@
   align-items: center;
   gap: 0.65em;
   color: var(--aqua);
-}
-.key {
-  justify-content: center;
-  color: var(--muted);
-  font-size: clamp(0.9rem, 1vw, 1.1rem);
 }
 .case {
   top: 46%;
@@ -227,47 +425,7 @@
 .case[data-kind="Personal"] .technologies {
   grid-template-columns: repeat(4, 1fr);
 }
-@media (max-width: 1000px) {
-  .archive {
-    width: 86vw;
-  }
-  .catalogue {
-    grid-template-columns: 1fr 15% 1fr;
-  }
-  .shelf a {
-    font-size: 1rem;
-    padding: 0.8em 0.5em;
-  }
-}
 @media (max-aspect-ratio: 1/1) {
-  .archive {
-    width: min(78vw, 570px);
-    top: 48%;
-  }
-  .catalogue {
-    display: flex;
-    flex-direction: column;
-    gap: 2dvh;
-    align-items: stretch;
-    margin: 2dvh auto;
-  }
-  .shelf:after {
-    left: 0;
-  }
-  .shelf a {
-    min-height: 6dvh;
-    font-size: 1.12rem;
-    background: linear-gradient(90deg, #0e61752e, transparent);
-  }
-  .hub {
-    position: absolute;
-    top: -12.5dvh;
-    width: 14dvh;
-    align-self: center;
-  }
-  .key {
-    font-size: 0.9rem;
-  }
   .case {
     top: 45%;
   }
@@ -285,35 +443,6 @@
   }
 }
 @media (max-width: 700px) and (orientation: portrait) {
-  .archive {
-    width: 100%;
-    top: 46%;
-  }
-  .archive h1 {
-    font-size: 1.5rem;
-  }
-  .hub {
-    top: -11dvh;
-    width: 13dvh;
-  }
-  .archive {
-    top: 51%;
-  }
-  .shelf a {
-    font-size: clamp(0.9rem, 4vw, 1.15rem);
-    min-height: 48px;
-    padding: 0.58em;
-    gap: 0.5em;
-  }
-  .shelf h2 {
-    font-size: 0.73rem;
-  }
-  .shelf small {
-    font-size: 0.81rem;
-  }
-  .key {
-    font-size: 0.81rem;
-  }
   .case {
     top: 46%;
   }
@@ -346,24 +475,12 @@
   }
 }
 @media (max-width: 700px) and (orientation: portrait) and (max-height: 800px) {
-  .hub,
   .case-heading .optics,
   .case-heading .layers {
     display: none;
   }
-  .archive,
   .case {
     top: 48%;
-  }
-  .shelf a {
-    min-height: 44px;
-  }
-  .catalogue {
-    margin: 1.3dvh auto;
-    gap: 1dvh;
-  }
-  .shelf h2 {
-    padding: 0.5em;
   }
   .back {
     margin: 0 auto;
@@ -388,27 +505,6 @@
   }
 }
 @media (max-height: 620px) and (orientation: landscape) {
-  .archive {
-    width: 90vw;
-    top: 48%;
-  }
-  .catalogue {
-    margin: 1dvh 0 2dvh;
-    grid-template-columns: 1fr 15% 1fr;
-  }
-  .shelf a {
-    font-size: 0.9rem;
-    padding: 0.4em;
-    min-height: 44px;
-    gap: 0.45em;
-  }
-  .shelf h2 {
-    font-size: 0.68rem;
-    padding: 0.48em;
-  }
-  .key {
-    font-size: 0.8rem;
-  }
   .case {
     top: 48%;
     width: 90vw;
@@ -457,26 +553,11 @@
   }
 }
 @media (max-height: 370px) and (orientation: landscape) {
-  .catalogue {
-    grid-template-columns: 1fr 1fr;
-    gap: 3vw;
-    margin: 0 auto;
-  }
-  .shelf a {
-    font-size: 0.85rem;
-  }
-  .hub,
   .case-heading .layers {
     display: none;
   }
   .case .details {
     height: 34dvh;
-  }
-  .archive h1 {
-    font-size: 1.12rem;
-  }
-  .key {
-    margin-top: 0.35rem;
   }
   .details .engineering {
     font-size: 0.8rem;

@@ -66,7 +66,7 @@ async function inspect(state) {
       issues.push("shell overflow");
     const nodes = Array.from(
       scope.querySelectorAll(
-        "button,a,h1,h2,p,li,strong,.credential span,.place,.annotation,.brand,.pager span,.sample small,.media-controls>span,.academic-copy small",
+        "button,a,h1,h2,p,li,strong,.credential span,.place,.annotation,.brand,.sample small,.media-controls>span,.academic-copy small",
       ),
     );
     const rects = [];
@@ -74,6 +74,7 @@ async function inspect(state) {
       // Compare rendered text, excluding the unused width of centered headings.
       const range = document.createRange();
       range.selectNodeContents(node);
+      if (node.classList.contains("sr-only")) continue;
       const rect = node.getBoundingClientRect();
       const text = range.getBoundingClientRect();
       if (!node.matches("button,a,.brand,.place")) {
@@ -121,17 +122,9 @@ try {
     await page.locator(".menu-trigger").click();
     await inspect("menu");
     await page.keyboard.press("Escape");
-    await page.locator(".action").click();
-    for (let i = 0; i < 3; i++) {
-      await inspect("dialog " + i);
-      await button("Next profile topic").click();
-    }
-    await page.keyboard.press("Escape");
     assert.equal(
-      await page
-        .locator(".action")
-        .evaluate((e) => document.activeElement === e),
-      true,
+      await page.locator(".profile dialog, .credential em").count(),
+      0,
     );
     await page.locator(".credential").first().click();
     await page.locator(".timeline").waitFor();
@@ -155,9 +148,25 @@ try {
     await page.locator(".degree button").click();
     await page.goBack();
     await page.locator(".credential:last-child:focus").waitFor();
-    await section("contact");
+    await page.locator(".profile-actions .secondary").click();
+    await page.locator(".contact-view").waitFor();
     await inspect("contact");
-    await section("projects");
+    await page.goBack();
+    await page.locator(".profile-actions .secondary:focus").waitFor();
+    await page.locator(".profile-actions .primary").click();
+    await page.locator(".archive").waitFor();
+    const positions = await page
+      .locator(".posters a")
+      .evaluateAll((nodes) => nodes.map((n) => n.offsetTop));
+    assert.equal(positions.length, 5);
+    assert.deepEqual(positions, [
+      positions[0],
+      positions[0],
+      positions[0],
+      positions[3],
+      positions[3],
+    ]);
+    assert.ok(positions[0] < positions[3]);
     await inspect("archive");
     for (const id of ids) {
       await pick(id).click();
@@ -230,11 +239,11 @@ try {
   await page.locator("nav a").first().focus();
   await page.keyboard.press("Enter");
   await page.locator(".profile").waitFor();
-  await page.locator(".action").focus();
-  await page.keyboard.press("Space");
-  await page.keyboard.press("Tab");
-  assert.ok(await page.locator("dialog :focus-visible").count());
-  await button("Close profile details").click();
+  await page.locator(".profile-actions .primary").focus();
+  await page.keyboard.press("Enter");
+  await page.locator(".archive").waitFor();
+  await page.goBack();
+  await page.locator(".profile-actions .primary:focus-visible").waitFor();
   await page.mouse.wheel(0, 700);
   assert.equal(await page.evaluate(() => window.scrollY), 0);
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -256,7 +265,8 @@ try {
   await page.locator(".case").waitFor();
   await page.keyboard.press("Escape");
   await page.locator(".archive").waitFor();
-  for (let i = 0; i < 13; i++) {
+  await page.locator(".menu-trigger").focus();
+  for (let i = 0; i < 15; i++) {
     await page.keyboard.press("ArrowRight");
     await page.waitForTimeout(34);
   }
@@ -285,9 +295,10 @@ try {
     isMobile: true,
   });
   await mobile.goto(url);
-  await mobile.locator(".action").tap();
-  await mobile.locator("dialog[open]").waitFor();
-  await mobile.locator("dialog[open] .close").tap();
+  await mobile.locator(".profile-actions .primary").tap();
+  await mobile.locator(".posters a").last().tap();
+  await mobile.locator(".back").tap();
+  await mobile.locator(".posters a:focus").waitFor();
   await mobile.locator(".menu-trigger").tap();
   await mobile.locator("nav a[href='#skills']").tap();
   await mobile.getByRole("button", { name: "Data", exact: true }).tap();

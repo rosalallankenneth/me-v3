@@ -6,9 +6,9 @@ import { profile } from "@/content/profile";
 
 export const sections = [
   "profile",
+  "projects",
   "experience",
   "education",
-  "projects",
   "skills",
   "contact",
 ] as const;

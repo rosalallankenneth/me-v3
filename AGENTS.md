@@ -1,6 +1,6 @@
 # Allan Kenneth Rosal · Portfolio V3
 
-- Phase 2 contains Profile, Experience, Education, Projects, Skills and Contact. Keep a single continuous holographic instrument in a blue-black field. Use precise cyan optics, ice-white type, calibrated linework and a clear reading order.
+- Phase 2 contains Profile, Projects, Experience, Education, Skills and Contact, in that order. Keep a single continuous holographic instrument in a blue-black field. Use precise cyan optics, ice-white type, calibrated linework and a clear reading order.
 - Keep one dynamic viewport including safe areas. Use deliberate subviews on short screens. No wheel navigation, hidden content or scrolling panels. Preserve pinch zoom and allow document reflow when magnification makes one screen impossible.
 - Avoid marketing heroes, dashboard tiles, fake readings, portraits, unrelated objects, decorative jargon and skill ratings.
 - Keep content in src/content, interaction in the HUD shell, motion preference and environment separate, and views semantic. Use strict TypeScript, Next App Router, Tailwind, custom CSS and SVG.

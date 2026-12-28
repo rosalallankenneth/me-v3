@@ -232,12 +232,10 @@ article:after {
   left: auto;
   right: 8%;
 }
-.pager button:hover,
 .close:hover {
   background: #1ae4ff24;
 }
-.close,
-.pager {
+.close {
   color: var(--aqua);
 }
 dialog h2 {
@@ -249,15 +247,6 @@ dialog p {
   color: #c9e4ef;
   font-size: 1.1rem;
   line-height: 1.55;
-}
-.pager {
-  border-top: 1px solid var(--rule);
-  font: 0.85rem var(--mono);
-  padding-top: 0.45rem;
-}
-.pager button {
-  display: grid;
-  place-items: center;
 }
 .readout {
   animation: unfold 0.45s var(--ease);

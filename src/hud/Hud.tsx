@@ -12,9 +12,9 @@ import { profile } from "@/content/profile";
 
 const views = {
   profile: Profile,
+  projects: Projects,
   experience: Experience,
   education: Education,
-  projects: Projects,
   skills: Skills,
   contact: Contact,
 };
@@ -28,7 +28,7 @@ export function Hud({ children }: { children: React.ReactNode }) {
     if (section === "profile" && origin.current) {
       root.current
         ?.querySelector<HTMLAnchorElement>(
-          '.credential[href="' + origin.current + '"]',
+          '.profile a[href="' + origin.current + '"]',
         )
         ?.focus({ preventScroll: true });
       origin.current = null;
@@ -48,7 +48,7 @@ export function Hud({ children }: { children: React.ReactNode }) {
       <main
         onClickCapture={(event) => {
           const link = (event.target as Element).closest<HTMLAnchorElement>(
-            ".credential",
+            ".profile a",
           );
           if (link) origin.current = link.hash;
         }}
