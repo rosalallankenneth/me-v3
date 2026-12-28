@@ -1,0 +1,322 @@
+.space {
+  z-index: -1;
+  background: radial-gradient(
+    ellipse at 50% 49%,
+    #052238 0%,
+    #041525 33%,
+    #020b16 68%,
+    #01060c 100%
+  );
+}
+.depth {
+  transition: transform 1.25s var(--ease);
+}
+.fog {
+  background:
+    radial-gradient(ellipse at 50% 82%, #0061ad45, transparent 48%),
+    radial-gradient(ellipse at 50% 36%, #0069973d, transparent 44%);
+  animation: breathe 6s infinite alternate ease-in-out;
+}
+.mesh {
+  background-image:
+    linear-gradient(#309fca0c 1px, transparent 1px),
+    linear-gradient(90deg, #309fca0c 1px, transparent 1px),
+    radial-gradient(#54d3ff55 0.8px, transparent 1px);
+  background-size:
+    4vw 4vw,
+    4vw 4vw,
+    4vw 4vw;
+  background-position: center;
+  mask-image: radial-gradient(
+    ellipse,
+    transparent 18%,
+    #000 65%,
+    transparent 90%
+  );
+}
+.texture {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 3px,
+    #05101e21 3px 4px
+  );
+}
+.floor {
+  position: absolute;
+  inset: 64% -8% -4%;
+  perspective: 42dvh;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, #000 45%, transparent);
+}
+.floor div {
+  position: absolute;
+  top: -20%;
+  left: -40%;
+  width: 180%;
+  height: 140%;
+  background-image:
+    linear-gradient(#0d99c342 1px, transparent 1px),
+    linear-gradient(90deg, #0d99c342 1px, transparent 1px);
+  background-position: center;
+  background-size: 4vw 4vw;
+  transform: rotateX(66deg);
+}
+.horizon {
+  position: absolute;
+  top: 74%;
+  height: 1px;
+  left: 0;
+  right: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #14aee355 25%,
+    #64e6ff66,
+    #14aee355 75%,
+    transparent
+  );
+  box-shadow: 0 0 24px 4px #009cff11;
+}
+.wings {
+  position: absolute;
+  inset: 11% 0;
+  transition:
+    transform 0.8s var(--ease),
+    opacity 0.5s;
+}
+.wing {
+  height: 100%;
+  width: 22%;
+  position: absolute;
+  color: #329fc0;
+  overflow: visible;
+}
+.wing + .wing {
+  right: 0;
+  transform: scaleX(-1);
+}
+.wing .trace {
+  stroke: #86fbff;
+  stroke-dasharray: 48 1100;
+  animation: trace 8s -2s linear infinite;
+}
+.wing + .wing .trace {
+  animation-delay: -5.6s;
+}
+.emitter {
+  position: absolute;
+  top: 80%;
+  left: 50%;
+  width: min(64vw, 115dvh);
+  height: min(13.44vw, 24dvh);
+  transform: translate(-50%, -50%);
+  transition:
+    transform 0.85s var(--ease),
+    opacity 0.6s;
+}
+.plinth,
+.shaft,
+.rays,
+.spark {
+  position: absolute;
+}
+.plinth {
+  width: 100%;
+  height: 100%;
+  color: #39dff9;
+  filter: drop-shadow(0 0 5px #00c8ff78);
+}
+.spin,
+.counter {
+  animation: spin 58s linear infinite;
+}
+.counter {
+  animation: spin 39s linear reverse infinite;
+}
+.plinth .spin {
+  animation-duration: 48s;
+}
+.plinth .counter {
+  animation-duration: 26s;
+}
+.spark {
+  top: 46%;
+  left: 4%;
+  right: 4%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #2cdeff33 15%,
+    #45eaffcc 40%,
+    white 50%,
+    #45eaffcc 60%,
+    #2cdeff33 85%,
+    transparent
+  );
+  animation: breathe 3s ease-in-out alternate infinite;
+}
+.spark:before {
+  content: "";
+  position: absolute;
+  inset: -2vw 6%;
+  background: radial-gradient(
+    ellipse,
+    #b5ffffaa 0%,
+    #0bdfff55 18%,
+    transparent 64%
+  );
+}
+.shaft {
+  bottom: 54%;
+  height: 60dvh;
+  left: 8%;
+  width: 84%;
+  background:
+    conic-gradient(
+      from -33deg at 50% 103%,
+      transparent,
+      #0493f31a 14deg,
+      #13ddff44 31deg,
+      #08dbff55 33deg,
+      #13ddff44 35deg,
+      #0493f31a 52deg,
+      transparent 66deg
+    ),
+    linear-gradient(
+      90deg,
+      transparent 25%,
+      #12daff26 35%,
+      #0dcffc0e 36%,
+      #23fdff1a 50%,
+      #0dcffc0e 64%,
+      #12daff26 65%,
+      transparent 75%
+    );
+  mask-image: linear-gradient(transparent, #0003 62%, #000);
+  animation: breathe 4.8s infinite alternate ease-in-out;
+}
+.hover-ring {
+  animation: drift 3.6s ease-in-out infinite alternate;
+}
+.rays {
+  bottom: 54%;
+  left: 35%;
+  width: 30%;
+  height: 21dvh;
+  mask-image: linear-gradient(transparent, #000 72%);
+}
+.rays:before {
+  content: "";
+  position: absolute;
+  inset: 0 5%;
+  background:
+    repeating-linear-gradient(90deg, #07e6ff25 0 1px, transparent 1px 5px),
+    linear-gradient(
+      90deg,
+      #26dbff66,
+      transparent 5%,
+      #0fdfff33 28%,
+      #67fdff60 50%,
+      #0fdfff33 72%,
+      transparent 95%,
+      #26dbff66
+    );
+  animation: breathe 3.7s ease-in-out infinite alternate;
+}
+.rays i {
+  position: absolute;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(#9fffff, transparent 15%, #0df4ff88);
+  animation: rise 5s infinite;
+  opacity: 0.3;
+}
+.perimeter {
+  position: absolute;
+  inset: var(--top) var(--inset) var(--bottom);
+  border-inline: 1px solid #349db738;
+}
+.perimeter i {
+  width: clamp(30px, 4vw, 90px);
+  height: 32px;
+  position: absolute;
+  border: solid #56d3e6;
+  border-width: 2px 0 0 2px;
+}
+.perimeter i:nth-child(2) {
+  right: 0;
+  transform: scaleX(-1);
+}
+.perimeter i:nth-child(3) {
+  bottom: 0;
+  transform: scaleY(-1);
+}
+.perimeter i:nth-child(4) {
+  bottom: 0;
+  right: 0;
+  transform: scale(-1);
+}
+.rim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    #3ac2e077,
+    transparent 34%,
+    #3ac2e066 50%,
+    transparent 66%,
+    #3ac2e077
+  );
+}
+.rim.bottom {
+  bottom: 0;
+}
+.rim:before,
+.rim:after {
+  content: "";
+  position: absolute;
+  width: 5vw;
+  left: 21%;
+  height: 5px;
+  background: repeating-linear-gradient(
+    -55deg,
+    #367d96 0 3px,
+    transparent 3px 7px
+  );
+}
+.rim:after {
+  left: auto;
+  right: 21%;
+  transform: scaleX(-1);
+}
+.bottom {
+  transform: scaleY(-1);
+}
+[data-section="projects"] .emitter {
+  transform: translate(-50%, -43%) scale(0.62);
+  opacity: 0.78;
+}
+[data-section="skills"] .emitter {
+  transform: translate(-50%, -45%) scale(0.66);
+  opacity: 0.7;
+}
+[data-section="projects"] .wings,
+[data-section="skills"] .wings {
+  transform: scaleX(1.15);
+  opacity: 0.65;
+}
+[data-section="skills"] .wings {
+  transform: scaleX(1.08) scaleY(0.94);
+}
+@media (max-width: 700px) {
+  .plinth,
+  .optics svg:first-child {
+    filter: none;
+  }
+  .rays i:nth-child(odd) {
+    display: none;
+  }
+}

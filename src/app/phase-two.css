@@ -1,0 +1,574 @@
+.credential em {
+  font-style: normal;
+  font-size: clamp(0.83rem, 1.02vw, 1.45rem);
+  color: var(--aqua);
+  margin-top: 1.45dvh;
+  line-height: 1.25;
+  position: relative;
+}
+.credential em:after {
+  content: " ›";
+  font-weight: 600;
+  display: inline-block;
+  margin-left: 0.36em;
+  transition: translate 0.2s;
+}
+.credential em:before {
+  content: "";
+  position: absolute;
+  bottom: -0.3em;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--aqua);
+  transform: scaleX(0.2);
+  opacity: 0.55;
+  transition: transform 0.35s var(--ease);
+}
+.credential:is(:hover, :focus-visible, :active) em:before {
+  transform: scaleX(1);
+}
+.credential:is(:hover, :focus-visible, :active) em:after {
+  translate: 4px;
+}
+.credential svg {
+  transition: transform 0.28s var(--ease);
+}
+.credential:is(:hover, :focus-visible, :active) svg {
+  transform: translateY(-4px) scale(1.12);
+}
+.hud:is(
+    [data-section="education"],
+    [data-section="contact"],
+    [data-section="experience"]
+  )
+  .emitter {
+  transform: translate(-50%, -43%) scale(0.63);
+  opacity: 0.76;
+}
+[data-section="experience"] .wings {
+  transform: scaleX(1.13);
+  opacity: 0.8;
+}
+[data-section="education"] .wings {
+  transform: scaleY(0.94);
+}
+.stage {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(72vw, 1220px);
+  text-align: center;
+}
+.stage .action {
+  position: relative;
+  top: auto;
+  left: auto;
+  translate: none;
+  width: max-content;
+}
+.stage h1:not(.annotation),
+.post h2 {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: clamp(1.6rem, 3.2vw, 4rem);
+  line-height: 1.15;
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 24px #46d8ff40;
+}
+/* Career path */
+.timeline {
+  display: flex;
+  position: relative;
+  margin: 2.2dvh 0 4dvh;
+}
+.timeline:before,
+.timeline:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #23a9d5 13%,
+    #89faff 50%,
+    #23a9d5 87%,
+    transparent
+  );
+  animation: extend 0.7s var(--ease);
+}
+.timeline:after {
+  height: 6px;
+  bottom: -3px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 11px,
+    #64deff77 11px 12px
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 15%,
+    #000 85%,
+    transparent
+  );
+}
+.timeline button {
+  position: relative;
+  width: 50%;
+  padding: 0.5em 0 1em;
+  min-height: 52px;
+  color: #b3d5e4;
+  font-size: clamp(1rem, 1.4vw, 1.7rem);
+}
+.timeline button:after,
+.timeline i {
+  position: absolute;
+  content: "";
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  bottom: -7px;
+  translate: -50%;
+  rotate: 45deg;
+  border: 1px solid var(--aqua);
+  background: #031829;
+  z-index: 1;
+  transition: scale 0.3s;
+}
+.timeline button:is(:hover, :focus-visible):after {
+  scale: 1.36;
+}
+.timeline i {
+  pointer-events: none;
+  z-index: 2;
+  background: #a4ffff;
+  box-shadow: 0 0 14px 2px #00d9ff;
+  transition: left 0.6s var(--ease);
+}
+.timeline i:before,
+.timeline i:after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 1px solid var(--aqua);
+}
+.timeline i:after {
+  inset: -12px;
+  opacity: 0.4;
+  border-style: dashed;
+  animation: spin 18s linear infinite;
+}
+.post {
+  animation: settle 0.5s var(--ease);
+}
+.post p {
+  font-size: clamp(1.1rem, 1.7vw, 2rem);
+  color: var(--aqua);
+  margin-top: 0.55em;
+}
+.career .choices {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.7dvh;
+}
+.career .choices button {
+  flex: 1;
+}
+.account {
+  padding-top: 2.4dvh;
+  min-height: 16dvh;
+  max-width: 66ch;
+  margin: auto;
+  color: #d0e3ef;
+  font-size: clamp(1rem, 1.34vw, 1.55rem);
+  line-height: 1.48;
+}
+/* Distinction and decision tree */
+.degree {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  text-align: left;
+  align-items: center;
+  gap: 5vw;
+  width: min(76vw, 1360px);
+}
+.academic-art,
+.signal {
+  color: var(--aqua);
+  filter: drop-shadow(0 0 6px #00dbff66);
+  animation: drift 4.4s ease-in-out infinite alternate;
+}
+.academic-art {
+  width: 100%;
+  max-height: 42dvh;
+}
+.laurel,
+.degree[data-tree="false"] h1 {
+  color: #ffe1a2;
+}
+.seal-rim,
+.insignia,
+.tree {
+  transition:
+    transform 0.69s var(--ease),
+    opacity 0.35s;
+}
+.tree {
+  opacity: 0;
+  transform: scale(0.35);
+}
+.tree > path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.65s var(--ease);
+}
+[data-tree="true"] .tree {
+  opacity: 1;
+  transform: scale(1);
+}
+[data-tree="true"] .tree > path {
+  stroke-dashoffset: 0;
+}
+[data-tree="true"] .insignia {
+  transform: scale(1.4);
+  opacity: 0;
+}
+[data-tree="true"] .seal-rim {
+  transform: rotate(60deg) scale(0.9);
+  opacity: 0.17;
+}
+.degree h1 {
+  margin: 1.7dvh 0;
+}
+.academic-copy .readout > p:not(.annotation) {
+  font-size: clamp(1.12rem, 1.64vw, 2.05rem);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.academic-copy small {
+  display: block;
+  color: #b0cbdc;
+  font-size: clamp(0.92rem, 1.06vw, 1.35rem);
+  margin-top: 0.65em;
+}
+.academic-copy .action {
+  margin-top: 3.6dvh;
+}
+/* Contact */
+.contact-view {
+  top: 45%;
+}
+.signal {
+  width: min(45vw, 66dvh);
+  margin: 0 auto 2dvh;
+}
+.pulse {
+  stroke-dasharray: 25 240;
+  animation: send 3.4s linear infinite;
+}
+.letter {
+  animation: settle 0.75s var(--ease);
+}
+.contact-view h1 + p {
+  font-size: clamp(1rem, 1.32vw, 1.5rem);
+  color: #bcdaea;
+  margin: 0.6em 0;
+}
+.address {
+  font-size: clamp(1.4rem, 2.38vw, 3rem);
+  color: var(--aqua);
+  margin: 2dvh auto;
+  user-select: all;
+  width: fit-content;
+  animation: unfold 0.64s var(--ease);
+}
+.direct {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+.contact-view [role="status"] {
+  min-height: 1.6em;
+  margin-top: 0.55em;
+  font-size: 0.95rem;
+}
+@keyframes send {
+  from {
+    stroke-dashoffset: 40;
+  }
+  to {
+    stroke-dashoffset: -225;
+  }
+}
+@keyframes extend {
+  from {
+    transform: scaleX(0.06);
+  }
+}
+[data-paused]
+  :is(.stage, .stage *, .project-stage *, .stage *:before, .stage *:after) {
+  animation: none !important;
+  transition: none !important;
+}
+@media (max-width: 1200px) {
+}
+@media (max-width: 1000px) {
+  .index {
+    gap: 10px;
+  }
+  .credential em {
+    font-size: 0.8rem;
+  }
+  .stage {
+    width: 82vw;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .degree {
+    grid-template-columns: 1fr;
+    gap: 3dvh;
+    text-align: center;
+    top: 43%;
+  }
+  .academic-art {
+    height: 29dvh;
+  }
+  .academic-copy .action {
+    margin: 3dvh auto 0;
+  }
+  .stage h1:not(.annotation),
+  .post h2 {
+    font-size: clamp(1.65rem, 5vw, 3rem);
+  }
+  .signal {
+    width: 84%;
+  }
+  .address {
+    font-size: 4.6vw;
+  }
+  .account {
+    min-height: 13dvh;
+  }
+  .timeline {
+    margin-block: 4dvh 5dvh;
+  }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .profile .action {
+    top: 81%;
+  }
+  .credential em {
+    margin-top: 0.8dvh;
+    font-size: clamp(0.77rem, 3.25vw, 0.95rem);
+    max-width: 83%;
+    text-wrap: balance;
+  }
+  .credential {
+    justify-content: flex-start;
+  }
+  .credential em:after {
+    content: "›";
+    position: absolute;
+    top: 50%;
+    right: -0.65em;
+    transform: translateY(-50%);
+  }
+  .credentials {
+    top: 62%;
+  }
+  .credential span {
+    margin-top: 0.36dvh;
+  }
+  .stage {
+    width: 100%;
+    top: 45%;
+  }
+  .career .choices button {
+    font-size: clamp(0.77rem, 3.4vw, 1rem);
+    letter-spacing: 0;
+  }
+  .timeline button {
+    font-size: 0.94rem;
+    padding-inline: 0.6em;
+    text-wrap: balance;
+  }
+  .timeline {
+    margin-block: 2dvh 4.6dvh;
+  }
+  .account {
+    font-size: 0.98rem;
+    min-height: 10em;
+    line-height: 1.38;
+  }
+  .academic-copy .readout > p:not(.annotation) {
+    font-size: 1.06rem;
+  }
+  .academic-art {
+    height: 25dvh;
+  }
+  .signal {
+    width: 100%;
+  }
+  .address {
+    font-size: 5.55vw;
+    margin-block: 4dvh;
+  }
+  .stage .action {
+    font-size: 0.76rem;
+    gap: 0.6em;
+    padding: 0 1.25em;
+  }
+  .direct {
+    gap: 8px;
+  }
+  .hud:not([data-section="profile"]) .emitter {
+    top: calc(100% - 148px);
+    opacity: 0.44;
+  }
+}
+@media (max-width: 700px) and (orientation: portrait) and (max-height: 740px) {
+  .stage {
+    top: 48%;
+  }
+  .career .choices {
+    margin-top: 1dvh;
+  }
+  .timeline {
+    margin: 0 auto 27px;
+  }
+  .post h2 {
+    font-size: 1.38rem;
+  }
+  .post p {
+    margin-top: 0.2em;
+    font-size: 1rem;
+  }
+  .account {
+    font-size: 0.93rem;
+    min-height: 9.5em;
+    padding-top: 0.85em;
+  }
+  .degree {
+    gap: 1vh;
+  }
+  .academic-art {
+    height: 20dvh;
+  }
+  .degree h1 {
+    font-size: 1.38rem;
+  }
+  .hud:not([data-section="profile"]) .emitter {
+    opacity: 0.15;
+  }
+  .profile .seal {
+    width: 15dvh;
+    top: 13%;
+  }
+  .profile .identity {
+    top: 34%;
+  }
+  .credential span {
+    display: none;
+  }
+  .profile .credentials {
+    top: 58%;
+  }
+  .profile .action {
+    top: 78%;
+  }
+  .profile .credential svg {
+    width: 18px;
+  }
+  .hud[data-section="skills"] .tools {
+    min-height: 10em;
+  }
+}
+@media (max-height: 620px) and (orientation: landscape) {
+  .stage {
+    width: 86vw;
+    top: 49%;
+  }
+  .career h1,
+  .timeline i:after {
+    display: none;
+  }
+  .timeline {
+    margin: 0 auto 20px;
+  }
+  .timeline button {
+    min-height: 44px;
+    font-size: 0.9rem;
+    padding: 0.1em 0.3em 0.7em;
+  }
+  .post h2,
+  .stage h1:not(.annotation) {
+    font-size: 1.4rem;
+  }
+  .post p {
+    font-size: 0.96rem;
+    margin: 0;
+  }
+  .career .choices {
+    margin-top: 0;
+  }
+  .account {
+    font-size: 0.9rem;
+    min-height: 5.7em;
+    padding-top: 0.55em;
+    line-height: 1.27;
+  }
+  .degree {
+    grid-template-columns: 33% 1fr;
+    gap: 3vw;
+  }
+  .academic-copy .readout > p:not(.annotation) {
+    font-size: 0.97rem;
+  }
+  .academic-copy small {
+    font-size: 0.8rem;
+  }
+  .stage .action {
+    font-size: 0.75rem;
+  }
+  .signal {
+    width: 31vw;
+    max-height: 14dvh;
+  }
+  .address {
+    font-size: 1.22rem;
+  }
+  .contact-view h1 + p {
+    margin: 0.2em auto;
+  }
+  .contact-view [role="status"] {
+    margin: 0;
+  }
+  .hud:not([data-section="profile"]) .emitter {
+    opacity: 0.18;
+  }
+}
+@media (max-width: 740px) and (orientation: landscape) {
+  .credential em {
+    font-size: 0.74rem;
+  }
+  .credential span {
+    display: none;
+  }
+  .credential strong {
+    font-size: 0.81rem;
+  }
+  .credential svg {
+    width: 18px;
+  }
+  .credential {
+    width: 21%;
+  }
+  .identity p {
+    font-size: 0.76rem;
+  }
+}

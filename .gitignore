@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.taste-skill/
+*.tsbuildinfo
+next-env.d.ts
+*.log
+.env*
+qa-temp/
+captures/*.tmp

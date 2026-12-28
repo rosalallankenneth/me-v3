@@ -1,0 +1,117 @@
+import { useRef, useState } from "react";
+import { career } from "@/content/career";
+import { profile } from "@/content/profile";
+import { AcademicArt, Signal } from "@/hud/Illustrations";
+import { Glyph } from "@/hud/Glyph";
+
+export function Experience() {
+  const [index, setIndex] = useState(1);
+  const [group, setGroup] = useState(0);
+  const role = career[index];
+  const entries = Object.entries(role.groups);
+  return (
+    <div className="career stage">
+      <h1 className="annotation">Professional experience</h1>
+      <div className="timeline" role="group" aria-label="Career timeline">
+        <i aria-hidden="true" style={{ left: index ? "75%" : "25%" }} />
+        {career.map((item, i) => (
+          <button
+            key={item.title}
+            aria-pressed={index === i}
+            onClick={() => {
+              setIndex(i);
+              setGroup(0);
+            }}
+          >
+            {item.dates}
+          </button>
+        ))}
+      </div>
+      <div className="post" key={index}>
+        <h2>{role.title}</h2>
+        <p>{role.employer}</p>
+      </div>
+      <div className="choices" role="group" aria-label="Responsibilities">
+        {entries.map(([name], i) => (
+          <button
+            key={name}
+            onClick={() => setGroup(i)}
+            aria-pressed={i === group}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+      <div className="account" aria-live="polite">
+        <p className="readout" key={role.title + group}>
+          {entries[group][1]}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export function Education() {
+  const [tree, setTree] = useState(false);
+  return (
+    <div className="degree stage" data-tree={tree}>
+      <AcademicArt />
+      <div className="academic-copy">
+        <div aria-live="polite">
+          <div className="readout" key={String(tree)}>
+            <p className="annotation">
+              {profile.school} · {profile.graduated}
+            </p>
+            <h1>{tree ? "Capstone project" : profile.honor}</h1>
+            <p>{tree ? profile.capstone : profile.degree}</p>
+            {!tree && <small>{profile.campus}</small>}
+          </div>
+        </div>
+        <button className="action" onClick={() => setTree(!tree)}>
+          {tree ? "Back to degree" : "Explore capstone"}
+          <Glyph name={tree ? "prev" : "branch"} size={17} />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export function Contact() {
+  const email = useRef<HTMLParagraphElement>(null);
+  const [result, setResult] = useState("");
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setResult("Email copied");
+    } catch {
+      if (!email.current) return;
+      const range = document.createRange();
+      range.selectNodeContents(email.current);
+      const selection = window.getSelection();
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+      setResult("Copy the selected address manually.");
+    }
+  }
+  return (
+    <div className="contact-view stage">
+      <Signal />
+      <h1>{profile.name}</h1>
+      <p>{profile.role}</p>
+      <p className="annotation">{profile.city}</p>
+      <p ref={email} className="address">
+        {profile.email}
+      </p>
+      <div className="direct">
+        <a className="action" href={"mailto:" + profile.email}>
+          <Glyph name="contact" size={18} />
+          Email me
+        </a>
+        <button className="action" onClick={copy}>
+          Copy email
+        </button>
+      </div>
+      <p role="status">{result}</p>
+    </div>
+  );
+}

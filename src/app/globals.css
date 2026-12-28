@@ -1,0 +1,505 @@
+@import "tailwindcss" source("../");
+
+:root {
+  color-scheme: dark;
+  --aqua: #65f5ff;
+  --light: #eafbff;
+  --muted: #9abacb;
+  --rule: #3895af85;
+  --mono: "IBM Plex Mono", monospace;
+  --ease: cubic-bezier(0.2, 0.78, 0.24, 1);
+}
+body {
+  background: #020810;
+  color: var(--light);
+  font-family: "Saira Variable", Arial, sans-serif;
+}
+button,
+a {
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    color 0.18s,
+    background-color 0.2s,
+    text-shadow 0.2s;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+button:hover,
+a:hover,
+button:focus-visible,
+a:focus-visible {
+  color: #fff;
+  text-shadow: 0 0 14px #46efff;
+}
+button:active,
+a:active {
+  color: var(--aqua);
+}
+svg {
+  flex-shrink: 0;
+}
+.hud {
+  --inset: clamp(12px, 1.5vw, 36px);
+  --edge: clamp(35px, 4.4vw, 120px);
+  --rail: clamp(60px, 9.5dvh, 116px);
+  --top: max(env(safe-area-inset-top), var(--inset));
+  --bottom: max(env(safe-area-inset-bottom), var(--inset));
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: var(--rail) 1fr var(--rail);
+  padding: var(--top) max(var(--edge), env(safe-area-inset-right)) var(--bottom)
+    max(var(--edge), env(safe-area-inset-left));
+  overflow: clip;
+}
+header,
+footer {
+  position: relative;
+  z-index: 2;
+}
+.brand {
+  gap: 1.2vw;
+}
+.brand svg {
+  width: clamp(66px, 6.35vw, 120px);
+}
+.brand span,
+.motion span + span,
+.stepper span,
+.place,
+.annotation,
+.credential span {
+  font: 400 clamp(0.71rem, 0.82vw, 1rem)/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+.brand span {
+  border-left: 1px solid var(--rule);
+  padding-left: 1.25vw;
+  color: #bcd3e2;
+}
+nav a,
+.choices button,
+.disciplines button,
+.action {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75em;
+  min-height: 44px;
+  color: #aac7d7;
+  font-weight: 530;
+  isolation: isolate;
+}
+nav a {
+  width: clamp(124px, 11vw, 208px);
+  height: clamp(46px, 6.3dvh, 72px);
+  font-size: clamp(0.86rem, 1.03vw, 1.25rem);
+  letter-spacing: 0.135em;
+  text-transform: uppercase;
+  --cut: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+nav a:before,
+nav a:after,
+.action:before,
+.action:after,
+.disciplines button:before,
+.disciplines button:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: var(--cut);
+  z-index: -2;
+  background: #27779285;
+}
+nav a:after,
+.action:after,
+.disciplines button:after {
+  inset: 1px;
+  z-index: -1;
+  background: #051422;
+  transition: background-color 0.2s;
+}
+nav a:is(:hover, :focus-visible, [aria-current]):after,
+.action:hover:after,
+.action:focus-visible:after,
+.disciplines button:is(:hover, :focus-visible, [aria-pressed="true"]):after {
+  background-color: #0a3041;
+  background-image: linear-gradient(0deg, #23f0ff36, transparent 70%);
+}
+nav a:is(:hover, :focus-visible, [aria-current]):before,
+.disciplines button:is(:hover, :focus-visible, [aria-pressed="true"]):before {
+  background: var(--aqua);
+}
+nav a[aria-current],
+button[aria-pressed="true"] {
+  color: var(--aqua);
+  text-shadow: 0 0 14px #34e8ff55;
+}
+nav a[aria-current] {
+  filter: drop-shadow(0 3px 9px #0ae3ff29);
+}
+.locator {
+  position: absolute;
+  bottom: 0;
+  width: 12%;
+  height: 2px;
+  left: 10.5%;
+  background: #b5ffff;
+  box-shadow: 0 0 10px 1px #2ce6ff;
+  transition: left 0.4s var(--ease);
+  pointer-events: none;
+}
+nav a:is(:hover, :focus-visible):after,
+.disciplines button:is(:hover, :focus-visible):after,
+.action:is(:hover, :focus-visible):after {
+  background-image:
+    linear-gradient(105deg, transparent 35%, #66ffff50 50%, transparent 65%),
+    linear-gradient(0deg, #23f0ff36, transparent 70%);
+  background-size:
+    300% 100%,
+    100% 100%;
+  background-position: 0% 0%;
+  animation: glint 0.58s var(--ease);
+}
+@keyframes glint {
+  from {
+    background-position:
+      100% 0%,
+      0 0;
+  }
+  to {
+    background-position:
+      0% 0%,
+      0 0;
+  }
+}
+nav svg,
+.action svg,
+.disciplines svg,
+.stepper svg {
+  transition:
+    transform 0.25s var(--ease),
+    filter 0.25s;
+}
+nav a:is(:hover, :focus-visible, [aria-current]) svg {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 0 5px #38e2ff88);
+}
+.settings {
+  gap: 1vw;
+  color: #bad3dd;
+}
+.motion {
+  gap: 0.8em;
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+}
+.motion b {
+  color: var(--aqua);
+  font-weight: normal;
+}
+.wave {
+  height: 20px;
+  gap: 3px;
+}
+.wave i {
+  background: var(--aqua);
+  width: 2px;
+  height: 16px;
+  animation: sound 1.4s ease-in-out infinite alternate;
+}
+.wave i:nth-child(2n) {
+  height: 11px;
+  animation-delay: -0.6s;
+}
+.wave i:nth-child(3) {
+  height: 20px;
+  animation-delay: -1.2s;
+}
+[data-paused] .wave i {
+  height: 4px;
+}
+.screen,
+.close,
+.pager button,
+.stepper button {
+  width: 44px;
+  height: 44px;
+}
+.screen {
+  margin-right: -10px;
+}
+main,
+.projection {
+  position: relative;
+  min-height: 0;
+}
+.projection {
+  height: 100%;
+  animation: open 0.66s var(--ease);
+}
+.scan {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  box-shadow: 0 0 14px 3px #37e9ff80;
+  pointer-events: none;
+  background: #b4ffff;
+  animation: sweep 0.63s var(--ease) both;
+  opacity: 0;
+}
+.scan:before {
+  position: absolute;
+  content: "";
+  width: 25vw;
+  right: 0;
+  height: 100%;
+  background: linear-gradient(to left, #2defff2e, transparent);
+  mask-image: linear-gradient(transparent, #000 25%, #000 80%, transparent);
+}
+.projection:before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 92%, #45daff52, transparent 45%);
+  opacity: 0;
+  animation: refract 0.7s var(--ease);
+}
+@keyframes refract {
+  0% {
+    transform: scaleX(0.1);
+  }
+  26% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1.2);
+  }
+}
+footer {
+  color: #c0d6e4;
+}
+.place {
+  gap: 0.75em;
+}
+.place svg,
+.settings:hover svg {
+  color: var(--aqua);
+}
+.stepper button {
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.stepper button:before {
+  content: "";
+  position: absolute;
+  inset: 8px 3px;
+  border: 1px solid #45849a9e;
+  background: #08324436;
+  transform: skewX(-9deg);
+}
+.stepper button:hover:before {
+  background: #0c526485;
+  border-color: var(--aqua);
+}
+.stepper svg {
+  position: relative;
+}
+.stepper button:first-child:hover svg {
+  transform: translateX(-3px);
+}
+.stepper button:hover svg {
+  transform: translateX(3px);
+}
+.stepper span {
+  margin-left: 10px;
+}
+.index {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 15px;
+}
+.index i {
+  width: 8px;
+  aspect-ratio: 1;
+  border: 1px solid #578296;
+  transform: rotate(45deg);
+  transition: 0.3s;
+}
+.index .lit {
+  background: var(--aqua);
+  border-color: #9dffff;
+  box-shadow: 0 0 12px #15ecff;
+  transform: rotate(135deg) scale(1.2);
+}
+.index:before,
+.index:after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  height: 1px;
+  width: 10vw;
+  background: linear-gradient(90deg, transparent, #306c84);
+}
+.index:before {
+  right: calc(100% + 22px);
+}
+.index:after {
+  left: calc(100% + 22px);
+  transform: scaleX(-1);
+}
+@keyframes sound {
+  from {
+    transform: scaleY(0.36);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes open {
+  from {
+    clip-path: polygon(49% 0, 51% 0, 51% 100%, 49% 100%);
+    opacity: 0.4;
+  }
+  to {
+    clip-path: polygon(-10% 0, 110% 0, 110% 100%, -10% 100%);
+    opacity: 1;
+  }
+}
+@keyframes sweep {
+  0% {
+    left: 50%;
+  }
+  25% {
+    opacity: 0.88;
+  }
+  85%,
+  100% {
+    left: 98%;
+    opacity: 0;
+  }
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 -10% 0 -10%);
+  }
+}
+@keyframes settle {
+  from {
+    transform: perspective(650px) rotateX(32deg) translateZ(-130px);
+    opacity: 0.1;
+  }
+  to {
+    transform: perspective(650px) rotateX(0) translateZ(0);
+    opacity: 1;
+  }
+}
+@keyframes focusIn {
+  from {
+    letter-spacing: 0.18em;
+    opacity: 0.2;
+  }
+}
+@keyframes drift {
+  to {
+    transform: translateY(-6px);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes breathe {
+  to {
+    opacity: 0.5;
+  }
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 70;
+  }
+  to {
+    stroke-dashoffset: -1050;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12%);
+  }
+  40% {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-16%);
+  }
+}
+[data-hidden] *,
+[data-paused] *,
+[data-hidden] *:before,
+[data-paused] *:before,
+[data-hidden] *:after,
+[data-paused] *:after {
+  animation-play-state: paused !important;
+}
+[data-paused] .depth,
+[data-paused] .emitter,
+[data-paused] .wings {
+  transition: none;
+}
+[data-paused] .linkage path {
+  animation: none;
+}
+[data-paused]
+  :is(
+    .projection,
+    .scan,
+    .readout,
+    .action,
+    .identity h1,
+    .credential,
+    .case-heading,
+    .tools li,
+    .junction,
+    .disciplines,
+    .choices,
+    .details,
+    dialog,
+    article
+  ) {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .motion {
+    display: none;
+  }
+}

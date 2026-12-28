@@ -1,0 +1,556 @@
+@media (max-width: 1000px) {
+  .brand span,
+  .motion span + span {
+    display: none;
+  }
+  .case,
+  .map {
+    width: 83vw;
+  }
+  .wing {
+    width: 17%;
+  }
+  .identity h1 {
+    font-size: 4vw;
+  }
+  .credential {
+    width: 20%;
+  }
+  .credential strong {
+    font-size: 1rem;
+  }
+  .credentials {
+    width: 99%;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .hud {
+    --rail: 70px;
+  }
+  .seal {
+    width: min(29vw, 22dvh);
+    top: 19%;
+  }
+  .seal:before,
+  .seal:after {
+    width: 18vw;
+  }
+  .identity {
+    width: 100%;
+    top: 40%;
+  }
+  .identity h1 {
+    font-size: 6.2vw;
+    white-space: normal;
+  }
+  .identity p {
+    font-size: 2.35vw;
+  }
+  .credentials {
+    top: 58%;
+    justify-content: center;
+    gap: 5vw;
+  }
+  .credential {
+    width: 36vw;
+  }
+  .credential strong {
+    font-size: clamp(1rem, 2.7vw, 1.4rem);
+  }
+  .credential svg {
+    margin-bottom: 0.9dvh;
+  }
+  .credential:before,
+  .credential:after {
+    display: none;
+  }
+  .action {
+    top: 74%;
+  }
+  .emitter {
+    width: 104vw;
+    height: 20vw;
+    top: 84%;
+  }
+  .wing {
+    width: 18%;
+  }
+  .map {
+    width: 76vw;
+    grid-template-columns: 1fr 1fr;
+    gap: 10vw;
+  }
+  .junction {
+    position: absolute;
+    top: -14%;
+    left: 78%;
+    translate: -50% 0;
+    width: 15vw;
+    margin: 0;
+  }
+  .linkage {
+    display: none;
+  }
+  .junction:before {
+    display: block;
+  }
+  .credential {
+    background: none;
+  }
+  .case {
+    width: 80vw;
+  }
+  .case-heading {
+    flex-direction: column;
+    text-align: center;
+    gap: 3dvh;
+  }
+  .case h1 {
+    margin-inline: auto;
+    font-size: 5vw;
+  }
+  .annotation {
+    justify-content: center;
+  }
+  .layers {
+    width: min(35vw, 23dvh);
+  }
+  .details {
+    height: max(10rem, 22dvh);
+    padding: 1em;
+  }
+  .details ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .details .engineering {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .hud {
+    --inset: 8px;
+    --edge: 6vw;
+    --rail: clamp(45px, 7dvh, 68px);
+    padding-bottom: calc(var(--bottom) + 65px);
+  }
+  .brand svg {
+    width: 63px;
+  }
+  .motion span + span {
+    display: block;
+    font-size: 0.63rem;
+  }
+  .screen {
+    margin-right: -8px;
+  }
+
+  .stepper,
+  .index {
+    display: none;
+  }
+  footer {
+    justify-content: center;
+  }
+  .place {
+    font-size: 0.69rem;
+  }
+  .place svg {
+    width: 15px;
+  }
+  .rim:before,
+  .rim:after {
+    display: none;
+  }
+  .wings {
+    inset: 10% -4% 20%;
+  }
+  .wing {
+    width: 18%;
+  }
+  .seal {
+    width: min(38vw, 19dvh);
+    top: 18%;
+  }
+  .identity {
+    top: 40%;
+  }
+  .identity h1 {
+    font-size: 8vw;
+    line-height: 1.05;
+    max-width: 97%;
+    margin: auto;
+  }
+  .identity p {
+    font-size: clamp(0.82rem, 3.8vw, 1.1rem);
+    letter-spacing: 0.04em;
+    text-transform: none;
+    margin-top: 1.25dvh;
+  }
+  .credentials {
+    top: 61%;
+    width: 100%;
+    gap: 0;
+  }
+  .credential {
+    width: 50%;
+  }
+  .credential + .credential {
+    border-left: 1px solid var(--rule);
+  }
+  .credential strong {
+    font-size: clamp(0.87rem, 3.9vw, 1.18rem);
+  }
+  .credential span {
+    font-size: 0.625rem;
+    letter-spacing: 0.09em;
+  }
+  .credential svg {
+    width: 22px;
+  }
+  .action {
+    top: 79%;
+    width: max-content;
+    height: 44px;
+    font-size: 0.76rem;
+  }
+  .emitter {
+    top: 78%;
+    width: 116vw;
+    height: 23vw;
+  }
+  .floor {
+    top: 65%;
+  }
+  .floor div {
+    background-size: 9vw 9vw;
+  }
+  .mesh {
+    background-size: 9vw 9vw;
+  }
+  .case {
+    width: 100%;
+    top: 50%;
+  }
+  .case-heading {
+    gap: 1.4dvh;
+  }
+  .case h1 {
+    font-size: 6.6vw;
+    margin-top: 1dvh;
+  }
+  .annotation {
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+  }
+  .layers {
+    width: min(32vw, 17dvh);
+  }
+  .choices {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 2dvh;
+  }
+  .choices button {
+    font-size: 0.89rem;
+    height: 44px;
+  }
+  .details {
+    padding: 0.3rem;
+    height: max(11.25rem, 26dvh);
+  }
+  .details p {
+    font-size: 0.97rem;
+    line-height: 1.4;
+  }
+  .details ul {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6em;
+    font-size: 0.88rem;
+  }
+  .details .engineering {
+    font-size: 0.82rem;
+    gap: 0.42em;
+    line-height: 1.2;
+  }
+  .details li {
+    gap: 0.4em;
+  }
+  .map {
+    width: 100%;
+    top: 47%;
+    display: block;
+  }
+  .map h1 {
+    font-size: 1.4rem;
+    text-align: center;
+  }
+  .disciplines > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .disciplines button {
+    height: 44px;
+    margin: 0;
+    font-size: 0.87rem;
+    gap: 0.5em;
+    padding: 0 0.55em;
+  }
+  .junction {
+    width: min(26vw, 12dvh);
+    top: auto;
+    bottom: 11%;
+    left: 17%;
+  }
+  .junction:before {
+    display: none;
+  }
+  .tools {
+    margin-top: 2.5dvh;
+    margin-left: 37%;
+    min-height: 26dvh;
+  }
+  .tools h2 {
+    font-size: 1.08rem;
+  }
+  .tools li {
+    font-size: 0.95rem;
+    padding: 0.45em 0;
+  }
+  [data-section="skills"] .emitter,
+  [data-section="projects"] .emitter {
+    opacity: 0.68;
+  }
+  article {
+    padding: 1rem;
+  }
+  dialog h2 {
+    font-size: 1.4rem;
+  }
+  dialog p {
+    font-size: 1rem;
+    min-height: 10em;
+  }
+}
+@media (max-height: 700px) and (orientation: portrait) {
+  .seal {
+    top: 14%;
+    width: 16dvh;
+  }
+  .identity {
+    top: 37%;
+  }
+  .credentials {
+    top: 59%;
+  }
+  .emitter {
+    top: 76%;
+  }
+  .case-heading .layers {
+    width: 14dvh;
+  }
+  .case h1 {
+    font-size: 1.35rem;
+  }
+  .case {
+    top: 48%;
+  }
+  .map {
+    top: 50%;
+  }
+  .details {
+    height: 11.9rem;
+  }
+  .map h1 {
+    margin-bottom: 1dvh;
+    font-size: 1.1rem;
+  }
+  .tools {
+    min-height: 10.5rem;
+    margin-top: 1dvh;
+  }
+  .tools li {
+    font-size: 0.9rem;
+    padding: 0.2em 0;
+  }
+  .tools h2 {
+    font-size: 1rem;
+  }
+  .disciplines button {
+    font-size: 0.81rem;
+  }
+}
+@media (max-height: 650px) and (orientation: portrait) {
+  .case-heading .layers {
+    display: none;
+  }
+  .hud {
+    padding-bottom: calc(var(--bottom) + 63px);
+  }
+  .hud:not([data-section="profile"]) {
+    grid-template-rows: var(--rail) 1fr 0;
+  }
+  .hud:not([data-section="profile"]) footer {
+    display: none;
+  }
+  [data-section="skills"] .emitter,
+  [data-section="projects"] .emitter {
+    opacity: 0.18;
+  }
+}
+@media (orientation: landscape) and (max-width: 760px) and (min-height: 621px) {
+  .case {
+    width: 94%;
+  }
+  .map {
+    width: 95%;
+    grid-template-columns: 1fr 0.75fr 1fr;
+  }
+  .disciplines button {
+    padding-inline: 0.6em;
+    font-size: 0.9rem;
+  }
+  .details .engineering {
+    gap: 0.5em;
+    font-size: 0.86rem;
+  }
+}
+@media (max-height: 620px) and (orientation: landscape) {
+  .hud {
+    --rail: 46px;
+    --inset: 6px;
+    --edge: 4vw;
+    grid-template-rows: var(--rail) 1fr 0;
+  }
+  .stepper,
+  .index,
+  .hud:not([data-section="profile"]) footer {
+    display: none;
+  }
+  .place {
+    position: absolute;
+    bottom: 10px;
+    right: 0;
+    font-size: 0.62rem;
+    gap: 0.4em;
+  }
+  .place svg {
+    width: 14px;
+  }
+  .linkage {
+    display: none;
+  }
+  .brand span,
+  .motion span + span {
+    display: none;
+  }
+
+  .screen {
+    display: none;
+  }
+  .emitter {
+    top: 90%;
+    width: 57vw;
+    height: 11vw;
+  }
+  .identity {
+    top: 44%;
+  }
+  .seal {
+    top: 18%;
+    width: 23dvh;
+  }
+  .action {
+    top: 70%;
+    height: 44px;
+  }
+  .identity p {
+    font-size: 0.88rem;
+    letter-spacing: 0.065em;
+  }
+  .credential strong {
+    font-size: 0.87rem;
+  }
+  .credential span {
+    font-size: 0.63rem;
+    letter-spacing: 0.045em;
+  }
+  .credential:before,
+  .credential:after {
+    display: none;
+  }
+  .case {
+    width: 87vw;
+    top: 50%;
+  }
+  .case-heading h1 {
+    font-size: clamp(1.15rem, 4.7dvh, 1.9rem);
+    max-width: none;
+    margin-top: 3px;
+  }
+  .layers {
+    width: 20dvh;
+  }
+  .choices {
+    margin-top: 1.8dvh;
+  }
+  .choices button {
+    font-size: 0.86rem;
+  }
+  .details {
+    height: 37dvh;
+    padding: 0.2em 0.5em;
+  }
+  .details p {
+    font-size: 0.94rem;
+    line-height: 1.32;
+  }
+  .details ul {
+    font-size: 0.85rem;
+    gap: 0.45em;
+    line-height: 1.15;
+  }
+  .map {
+    top: 50%;
+    width: 88vw;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 4vw;
+  }
+  .map h1 {
+    font-size: 1.1rem;
+    margin-bottom: 1dvh;
+  }
+  .disciplines > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .disciplines button {
+    height: 44px;
+    font-size: 0.8rem;
+    padding: 0 0.6em;
+    gap: 0.5em;
+  }
+  .junction {
+    display: none;
+  }
+  .tools h2 {
+    font-size: 1.12rem;
+  }
+  .tools li {
+    font-size: 0.93rem;
+    padding: 0.36em 0;
+  }
+  [data-section="skills"] .emitter,
+  [data-section="projects"] .emitter {
+    opacity: 0.18;
+  }
+  article {
+    padding: 0.5rem 1rem;
+  }
+  dialog p {
+    min-height: 6em;
+    font-size: 1rem;
+  }
+  dialog h2 {
+    margin: 0.35rem 0;
+    font-size: 1.25rem;
+  }
+}

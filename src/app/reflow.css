@@ -1,0 +1,190 @@
+/* At high zoom the reading order takes precedence over the single-screen composition. */
+@media (width < 20em),
+  (height < 20em),
+  (orientation: portrait) and (height < 34em),
+  (orientation: landscape) and (width < 34em),
+  (min-width: 700px) and (width < 36em) {
+  .hud {
+    display: block;
+    height: auto;
+    min-height: 100dvh;
+    padding: 1rem;
+    overflow: visible;
+    overflow-wrap: anywhere;
+  }
+  .space {
+    position: fixed;
+  }
+  header {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .dock {
+    position: static;
+    translate: none;
+    width: 100%;
+    order: 3;
+  }
+  .dock .flank {
+    display: none;
+  }
+  .menu-trigger {
+    max-width: 100%;
+    font-size: 0.75rem;
+  }
+  #destinations nav {
+    grid-template-columns: 1fr;
+  }
+  #destinations {
+    margin: auto;
+    max-height: 95dvh;
+  }
+  nav a {
+    width: 100%;
+    height: auto;
+    min-height: 2.75rem;
+    font-size: 1rem;
+  }
+  .locator,
+  .junction,
+  .emitter,
+  .seal,
+  .stepper,
+  .index,
+  .layers,
+  .scan,
+  .credential:before,
+  .credential:after,
+  .motion span + span {
+    display: none;
+  }
+  .projection {
+    height: auto;
+    margin-block: 1.5rem;
+    animation: none;
+  }
+  .stage,
+  .identity,
+  .degree,
+  .direct,
+  .catalogue,
+  .media-controls,
+  .timeline,
+  .career .choices,
+  .credentials,
+  .action,
+  .case,
+  .map,
+  .place {
+    position: static;
+    width: 100%;
+    translate: none;
+  }
+  .identity h1,
+  .case h1,
+  .map h1 {
+    font-size: 1.45rem;
+    transform: none;
+    white-space: normal;
+  }
+  .identity p,
+  .credential strong,
+  .choices button,
+  .disciplines button,
+  .details li,
+  .details p,
+  .tools li {
+    font-size: 1rem;
+  }
+  .credentials,
+  .map,
+  .disciplines > div,
+  .choices,
+  .details ul,
+  .annotation,
+  .details,
+  .case-heading {
+    display: block;
+    height: auto;
+  }
+  .annotation span {
+    justify-content: center;
+    border: 0;
+    padding: 0;
+  }
+  .credential,
+  .credential + .credential {
+    width: 100%;
+    margin-block: 1rem;
+    border: 0;
+  }
+  .tools,
+  .details {
+    margin: 1.5rem 0;
+    padding: 0;
+  }
+  .details li {
+    margin-bottom: 0.5rem;
+  }
+  .action,
+  .disciplines button,
+  .choices button {
+    width: 100%;
+    height: auto;
+    min-height: 2.8rem;
+  }
+  .action {
+    padding: 0.5rem;
+  }
+  dialog {
+    max-height: 94dvh;
+  }
+  dialog p {
+    min-height: 0;
+  }
+  .place {
+    justify-content: center;
+  }
+  .hub,
+  .timeline i,
+  .timeline button:after,
+  .timeline:before,
+  .timeline:after {
+    display: none;
+  }
+  .address {
+    font-size: 1rem;
+    width: auto;
+    overflow-wrap: anywhere;
+  }
+  .stage .action,
+  .timeline button,
+  .career .choices button {
+    width: 100%;
+    margin: 0.55em auto;
+  }
+  .case .details,
+  .case[data-kind="Personal"] .details {
+    height: auto;
+  }
+  .media-controls {
+    position: static;
+  }
+  .academic-art {
+    height: 8rem;
+  }
+  .shelf a {
+    flex-wrap: wrap;
+  }
+  .shelf a span {
+    min-width: 55%;
+  }
+  .project-stage {
+    height: auto;
+  }
+  .stage .choices,.stage .choices button,.stage .action {
+    height:auto;
+    min-height:44px;
+  }
+  .menu-trigger span:first-child {font-size:.9em;}
+}
