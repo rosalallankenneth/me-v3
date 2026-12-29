@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 const url = process.env.HUD_URL ?? "http://127.0.0.1:3001/";
+const cadencePath = new URL("projects/cadence/", url).pathname;
 const sizes = [
   [320, 568],
   [375, 667],
@@ -338,7 +339,7 @@ try {
         const device = width > height ? "desktop" : "mobile";
         assert.equal(
           await image.getAttribute("src"),
-          "/projects/cadence/" + device + "-overview.jpg",
+          cadencePath + device + "-overview.jpg",
         );
         await image.evaluate((e) => e.decode());
         await inspect("Cadence gallery");
@@ -347,7 +348,7 @@ try {
             await button(mode).click();
             for (const name of ["overview", "log", "muscles", "activity"]) {
               const src =
-                "/projects/cadence/" + mode.toLowerCase() + "-" + name + ".jpg";
+                cadencePath + mode.toLowerCase() + "-" + name + ".jpg";
               await gallery
                 .locator('img[src="' + src + '"]')
                 .evaluate((e) => e.decode());

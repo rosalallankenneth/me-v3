@@ -25,7 +25,15 @@ The original projection field remains mounted. The timeline moves its marker bet
 - All three professional projects are confidential. Their data type forbids media and demo fields. Only the personal branch mounts [the media viewer](src/views/PersonalMedia.tsx).
 - Cadence uses four pairs of desktop and mobile screenshots in `public/projects/cadence/`. Each `gallery` entry defines both files, a title and alt text. The original `#projects/workout-journal` link still opens Cadence. For a single screenshot, set `media` to an object with `src` and `alt`. Only use images approved for public display and exclude private account details. Set `demo` only to a verified, public HTTPS URL. Omitting the field shows “Demo pending”. Metierpick shares its verified URL with the Education view.
 - The original record had no explicit ID. Its stable slug is now `workforce-operations-platform`. The archive accepts `#work` as an alias for `#projects`. Both `#work/workforce-operations-platform` and `#projects/workforce-operations-platform` resolve to the renamed project. Detail tabs use local state. Browser Back restores the selected archive link, and Forward reopens the project. Direct visits have a replace-in-place return to the archive.
-- No deployment, publishing or résumé file is part of this phase.
+- No résumé file is included.
+
+## GitHub Pages
+
+In [Settings → Pages](https://github.com/rosalallankenneth/me-v3/settings/pages), choose **GitHub Actions** under **Build and deployment → Source**. The repository already includes a [publishing workflow](.github/workflows/pages.yml). Publishing the source branch directly displays the README because the repository root has no built `index.html`.
+
+The workflow runs on pushes to `main` or manually from [Actions](https://github.com/rosalallankenneth/me-v3/actions/workflows/pages.yml). It reads the site path from GitHub Pages, builds the static portfolio, and publishes only `out/`. The project URL is [rosalallankenneth.github.io/me-v3/](https://rosalallankenneth.github.io/me-v3/).
+
+To reproduce the Pages build locally in PowerShell, run `$env:NEXT_PUBLIC_PAGES_BASE_PATH='/me-v3'` followed by `npm run build`. Serve `out/` at `/me-v3/` on a static server. Set `HUD_URL` to that local URL including its trailing slash and `HUD_PRODUCTION` to `1` for the browser tests. Use a fresh terminal for normal development and server builds.
 
 ## Verification
 

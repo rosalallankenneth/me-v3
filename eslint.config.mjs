@@ -4,5 +4,11 @@ import ts from "eslint-config-next/typescript";
 export default defineConfig([
   ...next,
   ...ts,
-  globalIgnores([".next/**", "next-env.d.ts", ".taste-skill/**", "qa-temp/**"]),
+  globalIgnores([
+    ".next/**",
+    "out/**",
+    "next-env.d.ts",
+    ".taste-skill/**",
+    "qa-temp/**",
+  ]),
 ]);

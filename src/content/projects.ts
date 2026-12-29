@@ -1,5 +1,12 @@
 import { profile } from "./profile";
 
+// Native image elements and full-size links need the same prefix as Next's assets.
+export function projectAsset(path: string) {
+  return path.startsWith("/")
+    ? (process.env.NEXT_PUBLIC_PAGES_BASE_PATH ?? "") + path
+    : path;
+}
+
 export const topics = [
   "Overview",
   "Responsibilities",

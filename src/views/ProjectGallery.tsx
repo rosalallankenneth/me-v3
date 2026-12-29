@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import type { ScreenshotPair } from "@/content/projects";
+import { projectAsset, type ScreenshotPair } from "@/content/projects";
 import { Glyph } from "@/hud/Glyph";
 
 type Device = "desktop" | "mobile";
@@ -17,7 +17,7 @@ export function ProjectGallery({
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
   const view = images[index];
-  const src = view[device];
+  const src = projectAsset(view[device]);
 
   function step(offset: number) {
     setIndex((current) => (current + offset + images.length) % images.length);

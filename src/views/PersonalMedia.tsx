@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import type { Personal } from "@/content/projects";
+import { projectAsset, type Personal } from "@/content/projects";
 import { Glyph } from "@/hud/Glyph";
 import { ProjectGallery } from "./ProjectGallery";
 
@@ -106,7 +106,7 @@ export function PersonalMedia({ project }: { project: Personal }) {
                 // The viewer accepts an approved local file at its native aspect ratio.
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
-                  src={media.src}
+                  src={projectAsset(media.src)}
                   alt={media.alt}
                   onError={() => setFailed(true)}
                 />
