@@ -79,10 +79,10 @@ function Archive() {
                   >
                     <i className="pin" aria-hidden="true" />
                     <ProjectCover id={item.id} />
-                    <span>{item.title}</span>
-                    {item.status === "In progress" && (
-                      <small>{item.status}</small>
-                    )}
+                    <span>
+                      {item.shortTitle ?? item.title}
+                      <small>{item.caption}</small>
+                    </span>
                     <Glyph name="next" size={17} />
                   </a>
                 ))}

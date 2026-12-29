@@ -2,7 +2,7 @@ import { chromium } from "playwright";
 import { mkdir } from "node:fs/promises";
 
 const url = process.env.HUD_URL ?? "http://127.0.0.1:3001/";
-const dir = "captures/phase-2/";
+const dir = "qa-temp/portfolio/";
 await mkdir(dir, { recursive: true });
 const browser = await chromium.launch();
 async function menu(page, name) {
@@ -45,10 +45,11 @@ async function stills(mobile) {
   await shot("archive");
   for (const id of [
     "workforce-operations-platform",
-    "dental-eligibility-forms",
-    "reports-dashboard",
-    "workout-journal",
+    "dental-benefits-intake",
+    "reporting-interface",
+    "cadence",
     "red-tide",
+    "metierpick",
   ]) {
     await page.locator('[data-project="' + id + '"]').click();
     await shot(id);
@@ -107,6 +108,7 @@ async function record() {
   await page.waitForTimeout(820);
   await context.close();
   await video.saveAs(dir + "portfolio-tour.webm");
+  await video.delete();
   console.log("Saved tour");
 }
 try {

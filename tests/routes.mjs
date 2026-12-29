@@ -24,6 +24,8 @@ try {
     ["ArrowLeft", 3],
     ["ArrowUp", 0],
     ["ArrowLeft", 2],
+    ["ArrowDown", 5],
+    ["ArrowUp", 2],
   ]) {
     await page.keyboard.press(key);
     assert.ok(
@@ -34,10 +36,11 @@ try {
     );
   }
   for (const id of [
+    "metierpick",
     "red-tide",
-    "workout-journal",
-    "dental-eligibility-forms",
-    "reports-dashboard",
+    "cadence",
+    "dental-benefits-intake",
+    "reporting-interface",
     "workforce-operations-platform",
   ]) {
     const link = page.locator("[data-project='" + id + "']");
@@ -46,6 +49,17 @@ try {
     await page.locator(".case").waitFor();
     const before = page.url();
     assert.equal(new URL(before).hash, "#projects/" + id);
+    const publicTitle = {
+      "dental-benefits-intake": "Dental Benefits Intake",
+      "reporting-interface": "Reporting Interface",
+    }[id];
+    if (publicTitle) {
+      assert.equal(await page.locator(".case h1").textContent(), publicTitle);
+      await page.waitForFunction(
+        (title) => document.title.startsWith(title + " | "),
+        publicTitle,
+      );
+    }
     for (const tab of await page.locator(".choices button").all()) {
       await tab.click();
       assert.equal(page.url(), before);
@@ -56,7 +70,11 @@ try {
           text,
           /Sample content|Sample preview|Illustration|IndexedDB|mock session/i,
         );
-      else if (id !== "workforce-operations-platform")
+      else if (
+        ["reporting-interface", "dental-benefits-intake", "red-tide"].includes(
+          id,
+        )
+      )
         assert.match(text, /Sample content/i);
     }
     await page.goBack();
@@ -68,6 +86,10 @@ try {
     await page.keyboard.press("Escape");
     await page.locator(".archive").waitFor();
   }
+  await page.goto(url + "#projects/workout-journal");
+  await page
+    .getByRole("heading", { name: "Cadence — Personal Fitness Journal" })
+    .waitFor();
   await page.goto(url + "#projects/red-tide");
   await page.reload();
   await page.locator(".case").waitFor();

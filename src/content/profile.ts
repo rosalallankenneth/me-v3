@@ -7,6 +7,7 @@ export const profile = {
   campus: "Ozamiz, Misamis Occidental, Philippines",
   capstone:
     "Student Career Decision Support System with Dynamic Mapping using Decision Tree Algorithm",
+  capstoneUrl: "https://rosalallankenneth.github.io/metierpick/" as const,
   experience: "4+ Years",
   honor: "Summa Cum Laude",
   summary:

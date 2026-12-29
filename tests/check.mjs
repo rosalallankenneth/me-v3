@@ -28,10 +28,19 @@ const errors = [];
 const production = process.env.HUD_PRODUCTION === "1";
 const ids = [
   "workforce-operations-platform",
-  "dental-eligibility-forms",
-  "reports-dashboard",
-  "workout-journal",
+  "dental-benefits-intake",
+  "reporting-interface",
+  "cadence",
   "red-tide",
+  "metierpick",
+];
+const captions = [
+  "2024–Present",
+  "2023–2024",
+  "2022–2023",
+  "2026",
+  "2026–Present",
+  "2022 · Capstone",
 ];
 const pick = (id) => page.locator('[data-project="' + id + '"]');
 const page = await browser.newPage({ reducedMotion: "reduce" });
@@ -41,6 +50,10 @@ page.on("console", (msg) => {
 });
 page.setDefaultTimeout(4500);
 const button = (name) => page.getByRole("button", { name, exact: true });
+const menuAnimation = () =>
+  page
+    .locator(".menu-panel")
+    .evaluate((panel) => getComputedStyle(panel).animationName);
 async function section(name) {
   await page.locator(".menu-trigger").click();
   await page.locator("nav a[href='#" + name + "']").click();
@@ -86,9 +99,15 @@ async function inspect(state) {
         node.textContent.trim().slice(0, 26) ||
         node.ariaLabel ||
         node.className;
+      const reader = node.closest(".case[data-extended] .readout");
+      if (reader) {
+        const clip = reader.getBoundingClientRect();
+        const bottom = Math.min(clip.bottom, rect.bottom);
+        rect.y = Math.max(clip.top, rect.top);
+        rect.height = Math.max(0, bottom - rect.top);
+      }
       if (
-        rect.top < -1 ||
-        rect.bottom > innerHeight + 1 ||
+        (rect.height && (rect.top < -1 || rect.bottom > innerHeight + 1)) ||
         rect.left < -1 ||
         rect.right > innerWidth + 1
       )
@@ -121,6 +140,7 @@ try {
     await inspect("profile");
     await page.locator(".menu-trigger").click();
     await inspect("menu");
+    assert.equal(await menuAnimation(), "none");
     await page.keyboard.press("Escape");
     assert.equal(
       await page.locator(".profile dialog, .credential em").count(),
@@ -143,9 +163,21 @@ try {
     await page.locator(".credential").last().click();
     await page.locator(".degree").waitFor();
     await inspect("degree");
+    const capstone = page.getByRole("link", { name: /Open project/i });
+    assert.equal(await capstone.count(), 0);
     await page.locator(".degree button").click();
     await inspect("capstone");
+    assert.equal(
+      await capstone.getAttribute("href"),
+      "https://rosalallankenneth.github.io/metierpick/",
+    );
+    assert.equal(await capstone.getAttribute("target"), "_blank");
+    await page.keyboard.press("Tab");
+    assert.ok(
+      await capstone.evaluate((link) => link === document.activeElement),
+    );
     await page.locator(".degree button").click();
+    assert.equal(await capstone.count(), 0);
     await page.goBack();
     await page.locator(".credential:last-child:focus").waitFor();
     await page.locator(".profile-actions .secondary").click();
@@ -158,11 +190,27 @@ try {
     const positions = await page
       .locator(".posters a")
       .evaluateAll((nodes) => nodes.map((n) => n.offsetTop));
-    assert.equal(positions.length, 5);
+    assert.equal(positions.length, 6);
+    assert.deepEqual(
+      await page.locator(".posters small").allTextContents(),
+      captions,
+    );
+    assert.ok(
+      await page
+        .locator(".posters small")
+        .evaluateAll((labels) =>
+          labels.every(
+            (el) =>
+              el.clientHeight <=
+              parseFloat(getComputedStyle(el).lineHeight) + 1,
+          ),
+        ),
+    );
     assert.deepEqual(positions, [
       positions[0],
       positions[0],
       positions[0],
+      positions[3],
       positions[3],
       positions[3],
     ]);
@@ -172,13 +220,97 @@ try {
       await pick(id).click();
       await page.locator(".case").waitFor();
       assert.equal(
-        await page.locator(".case button[aria-pressed=true]").innerText(),
+        await page.locator(".case .annotation span").last().textContent(),
+        captions[ids.indexOf(id)],
+      );
+      assert.equal(
+        await page
+          .locator(".case .choices button[aria-pressed=true]")
+          .innerText(),
         "Overview",
       );
-      for (const tab of await page.locator(".case .choices button").all()) {
+      const tabs = page.locator(".case .choices button");
+      const targets = await tabs.evaluateAll((buttons) =>
+        buttons.map((button) => {
+          const { top, width, height } = button.getBoundingClientRect();
+          return { top, width, height };
+        }),
+      );
+      assert.equal(targets.length, id === "metierpick" ? 2 : 4);
+      assert.ok(
+        targets.every(
+          ({ top, width, height }) =>
+            top === targets[0].top && width >= 44 && height >= 44,
+        ),
+      );
+      for (const tab of await tabs.all()) {
         await tab.evaluate((e) => e.click());
-        await inspect(id + " " + (await tab.textContent()));
+        const topic = await tab.getAttribute("value");
+        await inspect(id + " " + topic);
         assert.ok(await page.locator(".details").innerText());
+        if (topic === "Technologies") {
+          const first = page.locator(".technologies li").first();
+          if (await first.count()) {
+            const inset = await first.evaluate((item) => {
+              const panel = item.closest(".details");
+              const reader = item.closest(".readout");
+              return (
+                item.getBoundingClientRect().top -
+                panel.getBoundingClientRect().top -
+                parseFloat(getComputedStyle(panel).paddingTop) -
+                parseFloat(getComputedStyle(reader).paddingTop)
+              );
+            });
+            assert.ok(Math.abs(inset) <= 1);
+          }
+        }
+        if (
+          ["workforce-operations-platform", "metierpick", "cadence"].includes(
+            id,
+          )
+        ) {
+          assert.equal(await page.locator(".case-heading .optics").count(), 1);
+          const reader = page.getByRole("region", { name: topic, exact: true });
+          assert.equal(
+            await reader.locator("h2").count(),
+            id === "cadence"
+              ? {
+                  Overview: 0,
+                  Responsibilities: 5,
+                  Technologies: 9,
+                  Engineering: 6,
+                }[topic]
+              : id === "metierpick"
+                ? topic === "Overview"
+                  ? 1
+                  : 2
+                : ({ Responsibilities: 4, Engineering: 7 }[topic] ?? 0),
+          );
+          const before = page.url();
+          const bounds = await reader.evaluate((element) => {
+            const { top, bottom } = element.getBoundingClientRect();
+            const start = element.scrollTop;
+            element.scrollTop = element.scrollHeight;
+            const last = element.querySelector(
+              ".project-copy > :last-child,ul",
+            );
+            return {
+              start,
+              top,
+              bottom,
+              end: element.scrollTop,
+              widthOverflow: element.scrollWidth - element.clientWidth,
+              remaining: last.getBoundingClientRect().bottom - bottom,
+            };
+          });
+          assert.equal(bounds.start, 0);
+          assert.ok(bounds.top >= 0 && bounds.bottom <= height);
+          assert.ok(bounds.widthOverflow <= 1 && bounds.remaining <= 1);
+          if (id === "workforce-operations-platform" && topic === "Engineering")
+            assert.ok(bounds.end > 0);
+          await inspect(id + " " + topic + " end");
+          assert.equal(page.url(), before);
+        }
       }
       if (ids.indexOf(id) < 3) {
         assert.equal(
@@ -188,6 +320,62 @@ try {
         assert.match(
           await page.locator(".case .annotation").innerText(),
           /confidential/i,
+        );
+      } else if (id === "cadence") {
+        assert.equal(
+          await page
+            .getByRole("link", { name: "Open app" })
+            .getAttribute("href"),
+          "https://emom-app.vercel.app/",
+        );
+        assert.equal(await page.locator(".case .sample").count(), 0);
+        const trigger = button("Screenshots");
+        await trigger.click();
+        const gallery = page.getByRole("dialog", {
+          name: "Cadence screenshots",
+        });
+        const image = gallery.locator("img");
+        const device = width > height ? "desktop" : "mobile";
+        assert.equal(
+          await image.getAttribute("src"),
+          "/projects/cadence/" + device + "-overview.jpg",
+        );
+        await image.evaluate((e) => e.decode());
+        await inspect("Cadence gallery");
+        if (width === 390 || width === 1440) {
+          for (const mode of ["Desktop", "Mobile"]) {
+            await button(mode).click();
+            for (const name of ["overview", "log", "muscles", "activity"]) {
+              const src =
+                "/projects/cadence/" + mode.toLowerCase() + "-" + name + ".jpg";
+              await gallery
+                .locator('img[src="' + src + '"]')
+                .evaluate((e) => e.decode());
+              assert.equal(
+                await gallery.locator("a").getAttribute("href"),
+                src,
+              );
+              await inspect(mode + " " + name);
+              await page.keyboard.press("ArrowRight");
+            }
+          }
+          await button("Previous screenshot").click();
+          assert.match(await image.getAttribute("src"), /activity\.jpg$/);
+          await button("Next screenshot").click();
+          assert.match(await image.getAttribute("src"), /overview\.jpg$/);
+        }
+        await page.keyboard.press("Escape");
+        assert.ok(await trigger.evaluate((e) => e === document.activeElement));
+      } else if (id === "metierpick") {
+        const demo = page.getByRole("link", { name: "Launch demo" });
+        assert.equal(
+          await demo.getAttribute("href"),
+          "https://rosalallankenneth.github.io/metierpick/",
+        );
+        assert.equal(await demo.getAttribute("target"), "_blank");
+        assert.equal(
+          await page.locator(".case .sample,.media-controls dialog").count(),
+          0,
         );
       } else {
         assert.equal(await page.locator(".case a").count(), 0);
@@ -203,14 +391,13 @@ try {
           assert.equal(await page.locator("dialog[open]").count(), 0);
         }
       }
-      if (production)
+      if (production && id !== "cadence")
         assert.equal(
           await page.locator(".case .sample,.media-controls dialog").count(),
           0,
         );
-      if (id === "dental-eligibility-forms")
-        await page.keyboard.press("Escape");
-      else if (id === "reports-dashboard") await page.goBack();
+      if (id === "dental-benefits-intake") await page.keyboard.press("Escape");
+      else if (id === "reporting-interface") await page.goBack();
       else await page.locator(".back").click();
       await page.locator(".archive").waitFor();
       assert.ok(
@@ -247,7 +434,22 @@ try {
   await page.mouse.wheel(0, 700);
   assert.equal(await page.evaluate(() => window.scrollY), 0);
   await page.emulateMedia({ reducedMotion: "no-preference" });
+  const trigger = page.locator(".menu-trigger");
+  await button("Pause motion").waitFor();
+  await trigger.click();
+  assert.equal(await menuAnimation(), "menu-open");
+  assert.equal(
+    await page.locator("#destinations a[aria-current]:focus").count(),
+    1,
+  );
+  await page.keyboard.press("Escape");
+  await trigger.click();
+  await button("Close menu").click();
+  await page.locator(".menu-trigger:focus").waitFor();
   await button("Pause motion").click();
+  await trigger.click();
+  assert.equal(await menuAnimation(), "none");
+  await page.keyboard.press("Escape");
   await page.waitForTimeout(500);
   assert.equal(
     await page.evaluate(() =>

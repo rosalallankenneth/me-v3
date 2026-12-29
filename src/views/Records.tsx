@@ -67,10 +67,28 @@ export function Education() {
             {!tree && <small>{profile.campus}</small>}
           </div>
         </div>
-        <button className="action" onClick={() => setTree(!tree)}>
-          {tree ? "Back to degree" : "Explore capstone"}
-          <Glyph name={tree ? "prev" : "branch"} size={17} />
-        </button>
+        <div className="academic-actions">
+          <button
+            className={tree ? "degree-back" : "action"}
+            onClick={() => setTree(!tree)}
+          >
+            {tree && <Glyph name="prev" size={17} />}
+            {tree ? "Back to degree" : "Explore capstone"}
+            {!tree && <Glyph name="branch" size={17} />}
+          </button>
+          {tree && (
+            <a
+              className="action"
+              href={profile.capstoneUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open project
+              <Glyph name="external" size={17} />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          )}
+        </div>
       </div>
     </div>
   );

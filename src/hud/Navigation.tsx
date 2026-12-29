@@ -158,12 +158,24 @@ export function Navigation({ section, motion }: Props) {
           aria-haspopup="dialog"
           aria-expanded={expanded}
           aria-controls="destinations"
-          onClick={() => {
-            dialog.current?.showModal();
+          onClick={(event) => {
+            const menu = dialog.current;
+            if (!menu) return;
+            const trigger = event.currentTarget.getBoundingClientRect();
+            menu.showModal();
+            const panel = menu.getBoundingClientRect();
+            const rise = trigger.top >= panel.bottom;
+            menu.toggleAttribute("data-rise", rise);
+            const gap = rise
+              ? trigger.top - panel.bottom
+              : panel.top - trigger.bottom;
+            menu.style.setProperty(
+              "--beam-top",
+              (rise ? panel.bottom : trigger.bottom) + "px",
+            );
+            menu.style.setProperty("--beam-height", Math.max(0, gap) + "px");
             setExpanded(true);
-            dialog.current
-              ?.querySelector<HTMLElement>("[aria-current]")
-              ?.focus();
+            menu.querySelector<HTMLElement>("[aria-current]")?.focus();
           }}
         >
           <span key={section}>
@@ -188,71 +200,82 @@ export function Navigation({ section, motion }: Props) {
         id="destinations"
         ref={dialog}
         aria-label="Portfolio sections"
-        onClose={() => setExpanded(false)}
+        onClose={(event) => setExpanded(event.currentTarget.open)}
         onClick={(event) => {
-          if (event.target === dialog.current) dialog.current.close();
+          if (event.target !== event.currentTarget) return;
+          // During the reveal, the masked portion still belongs to the panel.
+          const bounds = event.currentTarget.getBoundingClientRect();
+          if (
+            event.clientX < bounds.left ||
+            event.clientX > bounds.right ||
+            event.clientY < bounds.top ||
+            event.clientY > bounds.bottom
+          )
+            event.currentTarget.close();
         }}
       >
-        <article>
-          <div className="flex justify-between items-center">
-            <span className="annotation">Portfolio menu</span>
-            <button
-              className="close grid place-items-center"
-              aria-label="Close menu"
-              onClick={() => dialog.current?.close()}
-            >
-              <Glyph name="close" />
-            </button>
-          </div>
-          <nav
-            aria-label="Portfolio"
-            onKeyDown={(event) => {
-              const delta = (
-                {
-                  ArrowLeft: -1,
-                  ArrowRight: 1,
-                  ArrowUp: -2,
-                  ArrowDown: 2,
-                } as Record<string, number>
-              )[event.key];
-              if (!delta) return;
-              event.preventDefault();
-              const links = Array.from(
-                event.currentTarget.querySelectorAll("a"),
-              );
-              links[
-                (links.indexOf(event.target as HTMLAnchorElement) +
-                  delta +
-                  links.length) %
-                  links.length
-              ]?.focus();
-            }}
-          >
-            {sections.map((name) => (
-              <a
-                key={name}
-                href={"#" + name}
-                onClick={(event) => {
-                  dialog.current?.close();
-                  if (
-                    section === "projects" &&
-                    name === section &&
-                    parse(snapshot()).project &&
-                    !event.ctrlKey &&
-                    !event.metaKey
-                  ) {
-                    event.preventDefault();
-                    returnToArchive();
-                  }
-                }}
-                aria-current={section === name ? "page" : undefined}
+        <div className="menu-panel">
+          <article>
+            <div className="flex justify-between items-center">
+              <span className="annotation">Portfolio menu</span>
+              <button
+                className="close grid place-items-center"
+                aria-label="Close menu"
+                onClick={() => dialog.current?.close()}
               >
-                <Glyph name={name} />
-                {name}
-              </a>
-            ))}
-          </nav>
-        </article>
+                <Glyph name="close" />
+              </button>
+            </div>
+            <nav
+              aria-label="Portfolio"
+              onKeyDown={(event) => {
+                const delta = (
+                  {
+                    ArrowLeft: -1,
+                    ArrowRight: 1,
+                    ArrowUp: -2,
+                    ArrowDown: 2,
+                  } as Record<string, number>
+                )[event.key];
+                if (!delta) return;
+                event.preventDefault();
+                const links = Array.from(
+                  event.currentTarget.querySelectorAll("a"),
+                );
+                links[
+                  (links.indexOf(event.target as HTMLAnchorElement) +
+                    delta +
+                    links.length) %
+                    links.length
+                ]?.focus();
+              }}
+            >
+              {sections.map((name) => (
+                <a
+                  key={name}
+                  href={"#" + name}
+                  onClick={(event) => {
+                    dialog.current?.close();
+                    if (
+                      section === "projects" &&
+                      name === section &&
+                      parse(snapshot()).project &&
+                      !event.ctrlKey &&
+                      !event.metaKey
+                    ) {
+                      event.preventDefault();
+                      returnToArchive();
+                    }
+                  }}
+                  aria-current={section === name ? "page" : undefined}
+                >
+                  <Glyph name={name} />
+                  {name}
+                </a>
+              ))}
+            </nav>
+          </article>
+        </div>
       </dialog>
       <div className="settings flex items-center">
         {!motion.reduced && (

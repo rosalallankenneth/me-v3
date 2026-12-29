@@ -24,6 +24,6 @@ export const disciplines = [
   {
     name: "Learning",
     icon: "book",
-    tools: ["Docker", "DevOps", "CI/CD pipelines"],
+    tools: ["Docker", "DevOps", "CI/CD pipelines", "Architectural Design"],
   },
 ] as const;

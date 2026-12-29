@@ -112,9 +112,6 @@
   .annotation {
     justify-content: center;
   }
-  .layers {
-    width: min(35vw, 23dvh);
-  }
   .details {
     height: max(10rem, 22dvh);
     padding: 1em;
@@ -242,9 +239,6 @@
     font-size: 0.64rem;
     letter-spacing: 0.08em;
   }
-  .layers {
-    width: min(32vw, 17dvh);
-  }
   .choices {
     grid-template-columns: 1fr 1fr;
     margin-top: 2dvh;
@@ -344,9 +338,6 @@
   .emitter {
     top: 76%;
   }
-  .case-heading .layers {
-    width: 14dvh;
-  }
   .case h1 {
     font-size: 1.35rem;
   }
@@ -379,9 +370,6 @@
   }
 }
 @media (max-height: 650px) and (orientation: portrait) {
-  .case-heading .layers {
-    display: none;
-  }
   .hud {
     padding-bottom: calc(var(--bottom) + 63px);
   }
@@ -485,9 +473,6 @@
     font-size: clamp(1.15rem, 4.7dvh, 1.9rem);
     max-width: none;
     margin-top: 3px;
-  }
-  .layers {
-    width: 20dvh;
   }
   .choices {
     margin-top: 1.8dvh;

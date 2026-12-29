@@ -87,7 +87,76 @@
   margin: auto;
 }
 #destinations[open] {
-  animation: open 0.36s var(--ease);
+  animation: none;
+  background: transparent;
+  padding: 0;
+  clip-path: none;
+  overflow: visible;
+  --start: 0%;
+  --end: 100%;
+  --first: 140ms;
+  --last: 240ms;
+}
+#destinations[data-rise] {
+  --start: 100%;
+  --end: 0%;
+  --first: 240ms;
+  --last: 140ms;
+}
+/* The beam occupies only the gap between the trigger and the panel. */
+#destinations::before {
+  position: fixed;
+  pointer-events: none;
+  inset-inline: 0;
+  margin-inline: auto;
+  width: inherit;
+  height: var(--beam-height);
+  top: var(--beam-top);
+  transform-origin: top;
+  clip-path: polygon(43% 0, 57% 0, 100% 100%, 0 100%);
+  background:
+    linear-gradient(#d4ffff, #68faff) center / 2px 100% no-repeat,
+    linear-gradient(90deg, transparent 45%, #22faff70, transparent 55%),
+    repeating-linear-gradient(0deg, #5efbff18 0 1px, transparent 1px 5px),
+    linear-gradient(#13f0ff55, #089cc51f);
+  opacity: 0;
+}
+#destinations[data-rise]::before {
+  transform-origin: bottom;
+  scale: 1 -1;
+  translate: 0 -100%;
+}
+.menu-panel {
+  position: relative;
+  isolation: isolate;
+  padding: 1px;
+  overflow: clip;
+}
+.menu-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: var(--outline);
+  background: #3dccde;
+}
+.menu-panel::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  opacity: 0;
+  background:
+    linear-gradient(
+        90deg,
+        transparent,
+        #68fcff 12%,
+        white,
+        #68fcff 88%,
+        transparent
+      )
+      center / 100% 2px no-repeat,
+    radial-gradient(ellipse 63% 10% at center, #25f7ff85, transparent);
 }
 #destinations article {
   padding: 0.8rem 1.4rem 1.5rem;
@@ -119,17 +188,104 @@
     0 100%
   );
 }
-#destinations[open] nav a {
-  animation: unfold 0.4s var(--ease);
-}
-#destinations[open] nav a:nth-child(n + 3) {
-  animation-duration: 0.52s;
-}
-#destinations[open] nav a:nth-child(n + 5) {
-  animation-duration: 0.64s;
-}
-[data-paused] :is(#destinations[open] nav a, .menu-trigger span) {
+[data-paused] .menu-trigger span {
   animation: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hud:not([data-paused]) #destinations[open] {
+    &::backdrop {
+      animation: menu-dim 260ms ease-out;
+    }
+    &::before {
+      content: "";
+      animation: menu-beam 410ms ease-out;
+    }
+    .menu-panel {
+      --reveal: 360ms 90ms cubic-bezier(0.24, 0.55, 0.28, 1);
+      animation: menu-open var(--reveal) backwards;
+    }
+    .menu-panel::after {
+      animation: menu-scan var(--reveal);
+    }
+    nav a {
+      --delay: 190ms;
+      animation: menu-light 290ms var(--delay) ease-out backwards;
+    }
+    nav a:nth-child(-n + 2) {
+      --delay: var(--first);
+    }
+    nav a:nth-child(n + 5) {
+      --delay: var(--last);
+    }
+    nav a::before {
+      transform-origin: right;
+      animation: menu-line 320ms var(--delay) var(--ease) backwards;
+    }
+    nav a:nth-child(even)::before {
+      transform-origin: left;
+    }
+  }
+  [data-hidden] #destinations::backdrop {
+    animation-play-state: paused !important;
+  }
+}
+@keyframes menu-dim {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes menu-beam {
+  from {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  26% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+@keyframes menu-open {
+  from {
+    clip-path: inset(var(--start) 0 var(--end));
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes menu-scan {
+  from {
+    transform: translateY(calc(var(--start) - 50%));
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(calc(var(--end) - 50%));
+    opacity: 0;
+  }
+}
+@keyframes menu-light {
+  from {
+    opacity: 0;
+  }
+  55% {
+    color: #bdfcff;
+    text-shadow: 0 0 10px #1cefffaa;
+  }
+}
+@keyframes menu-line {
+  from {
+    transform: scaleX(0);
+    background: #8dffff;
+  }
+  75% {
+    transform: scaleX(1);
+  }
 }
 @media (max-width: 700px) and (orientation: portrait),
   (max-height: 620px) and (orientation: landscape) {

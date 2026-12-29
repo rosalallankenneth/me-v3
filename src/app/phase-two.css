@@ -299,8 +299,28 @@
   font-size: clamp(0.92rem, 1.06vw, 1.35rem);
   margin-top: 0.65em;
 }
-.academic-copy .action {
+.academic-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(0.75rem, 2vw, 2rem);
   margin-top: 3.6dvh;
+}
+.degree-back {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 44px;
+  font-size: clamp(0.85rem, 1.12vw, 1.35rem);
+  color: #b0cbdc;
+}
+.academic-actions a.action {
+  gap: 0.6em;
+  padding-inline: 1.15em;
+  letter-spacing: 0.08em;
+}
+.academic-actions a.action:is(:hover, :focus-visible) svg {
+  transform: translate(2px, -2px);
 }
 /* Contact */
 .contact-view {
@@ -378,8 +398,9 @@
   .academic-art {
     height: 29dvh;
   }
-  .academic-copy .action {
-    margin: 3dvh auto 0;
+  .academic-actions {
+    justify-content: center;
+    margin-top: 3dvh;
   }
   .stage h1:not(.annotation),
   .post h2 {

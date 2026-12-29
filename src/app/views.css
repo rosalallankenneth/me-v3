@@ -262,16 +262,6 @@ dialog p {
   gap: 4vw;
   animation: settle 0.6s var(--ease);
 }
-.layers {
-  width: min(20vw, 34dvh);
-  color: #56ebff;
-  filter: drop-shadow(0 0 10px #00c9ff77);
-  overflow: visible;
-  flex-shrink: 0;
-}
-.sheet {
-  animation: drift 3s ease-in-out infinite alternate;
-}
 .case h1 {
   font-size: min(3.32vw, 6.1dvh);
   max-width: 14em;

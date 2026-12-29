@@ -138,12 +138,41 @@ function Tide() {
     </>
   );
 }
+function DecisionTree() {
+  return (
+    <>
+      <circle r="61" strokeDasharray="1 5" strokeWidth="3" opacity=".55" />
+      <circle r="52" opacity=".26" />
+      {[-1, 1].map((side) => (
+        <g key={side} transform={`scale(${side} 1)`}>
+          <path d="M0-40 35-9V5L57 27V38M35 5 14 26V38" strokeWidth="2.4" />
+          <path d="M35-9h55l21-21h100M57 38h48l26-26h85" opacity=".45" />
+          {[
+            [35, -9],
+            [14, 38],
+            [57, 38],
+            [90, -9],
+            [105, 38],
+          ].map(([x, y]) => (
+            <g key={x} transform={`translate(${x} ${y})`}>
+              <circle r={x > 60 ? 4 : 9} strokeWidth="2" fill="#102c42" />
+              <circle r="3" fill="currentColor" />
+            </g>
+          ))}
+        </g>
+      ))}
+      <path d="M0-56 16-40 0-24-16-40Z" strokeWidth="2" fill="#102c42" />
+      <path d="M0-48 8-40 0-32-8-40Z" fill="currentColor" />
+    </>
+  );
+}
 const art: Record<string, () => React.ReactNode> = {
   "workforce-operations-platform": Network,
-  "dental-eligibility-forms": Dental,
-  "reports-dashboard": Reports,
-  "workout-journal": Training,
+  "dental-benefits-intake": Dental,
+  "reporting-interface": Reports,
+  cadence: Training,
   "red-tide": Tide,
+  metierpick: DecisionTree,
 };
 export function ProjectCover({ id }: { id: string }) {
   const Drawing = art[id] ?? Network;

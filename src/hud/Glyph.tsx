@@ -1,4 +1,6 @@
 const strokes = {
+  workforce:
+    "m12 2 10 5-10 5L2 7Zm-3 5 3-1.5L15 7l-3 1.5ZM2 12l10 5 10-5M2 17l10 5 10-5",
   cycle:
     "M4 9a8 8 0 0 1 14-3l2 3m0-5v5h-5m5 6a8 8 0 0 1-14 3l-2-3m0 5v-5h5M12 8q-3 4-3 5a3 3 0 1 0 6 0q0-1-3-5Z",
   training: "M2 9v6m3-9v12m14-12v12m3-9v6M5 12h4l2-4 2 8 2-4h4",
@@ -15,6 +17,7 @@ const strokes = {
   location:
     "M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z",
   next: "M4 12h16m-7-7 7 7-7 7",
+  external: "M14 4h6v6M20 4 10 14M10 5H4v15h15v-6",
   prev: "M20 12H4m7-7-7 7 7 7",
   close: "m5 5 14 14m0-14L5 19",
   lock: "M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3",

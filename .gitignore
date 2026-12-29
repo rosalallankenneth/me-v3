@@ -6,4 +6,3 @@ next-env.d.ts
 *.log
 .env*
 qa-temp/
-captures/*.tmp

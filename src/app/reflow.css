@@ -35,9 +35,13 @@
   #destinations nav {
     grid-template-columns: 1fr;
   }
-  #destinations {
+  #destinations[open] {
     margin: auto;
     max-height: 95dvh;
+    overflow: auto;
+  }
+  #destinations::before {
+    display: none;
   }
   nav a {
     width: 100%;
@@ -51,7 +55,6 @@
   .seal,
   .stepper,
   .index,
-  .layers,
   .scan,
   .credential:before,
   .credential:after,
@@ -166,6 +169,17 @@
   .case .details,
   .case[data-kind="Personal"] .details {
     height: auto;
+  }
+  .case[data-extended] {
+    display: block;
+    translate: none;
+  }
+  .case[data-extended] .readout {
+    overflow: visible;
+    scrollbar-gutter: auto;
+  }
+  .project-copy {
+    font-size: 1rem;
   }
   .media-controls {
     position: static;
