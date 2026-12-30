@@ -1,8 +1,10 @@
 import { useRef, useState } from "react";
 import { career } from "@/content/career";
 import { profile } from "@/content/profile";
+import { resolveProject } from "@/content/projects";
 import { AcademicArt, Signal } from "@/hud/Illustrations";
 import { Glyph } from "@/hud/Glyph";
+import { ProjectGallery } from "./ProjectGallery";
 
 export function Experience() {
   const [index, setIndex] = useState(1);
@@ -51,6 +53,8 @@ export function Experience() {
   );
 }
 
+const capstone = resolveProject("metierpick");
+
 export function Education() {
   const [tree, setTree] = useState(false);
   return (
@@ -60,22 +64,28 @@ export function Education() {
         <div aria-live="polite">
           <div className="readout" key={String(tree)}>
             <p className="annotation">
-              {profile.school} · {profile.graduated}
+              {tree
+                ? profile.capstoneCaption
+                : `${profile.school} · ${profile.graduated}`}
             </p>
-            <h1>{tree ? "Capstone project" : profile.honor}</h1>
+            <h1>{tree ? profile.capstoneName : profile.honor}</h1>
             <p>{tree ? profile.capstone : profile.degree}</p>
-            {!tree && <small>{profile.campus}</small>}
+            <small>{tree ? profile.capstoneRole : profile.campus}</small>
           </div>
         </div>
         <div className="academic-actions">
           <button
             className={tree ? "degree-back" : "action"}
+            title={tree ? "Back to degree" : undefined}
             onClick={() => setTree(!tree)}
           >
             {tree && <Glyph name="prev" size={17} />}
-            {tree ? "Back to degree" : "Explore capstone"}
+            {tree ? <span>Back to degree</span> : "Explore capstone"}
             {!tree && <Glyph name="branch" size={17} />}
           </button>
+          {tree && !!capstone?.gallery?.length && (
+            <ProjectGallery title={capstone.title} images={capstone.gallery} />
+          )}
           {tree && (
             <a
               className="action"

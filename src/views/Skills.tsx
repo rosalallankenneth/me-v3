@@ -6,8 +6,12 @@ import { Optics } from "@/hud/Optics";
 export function Skills() {
   const [selected, setSelected] = useState(1);
   const current = disciplines[selected];
+  const connectorY = ((selected + 0.5) * 100) / disciplines.length;
   return (
-    <div className="map">
+    <div
+      className="map"
+      style={{ "--discipline-count": disciplines.length } as React.CSSProperties}
+    >
       <div className="disciplines">
         <h1>Technical skills</h1>
         <div role="group" aria-label="Disciplines">
@@ -30,22 +34,13 @@ export function Skills() {
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
         >
-          <path
-            pathLength="1"
-            d={"M0 " + (50 + ((selected - 3) * 100) / 7) + " H18 L80 50 H100"}
-          />
+          <path pathLength="1" d={`M0 ${connectorY} H18 L80 50 H100`} />
         </svg>
         <Optics icon={current.icon} />
       </div>
       <div className="tools" aria-live="polite">
         <div className="readout" key={current.name}>
-          <h2>
-            {current.name === "Learning"
-              ? "Currently learning"
-              : current.name === "Collaboration"
-                ? "Development & collaboration"
-                : current.name}
-          </h2>
+          <h2>{"heading" in current ? current.heading : current.name}</h2>
           <ul>
             {current.tools.map((name, i) => (
               <li key={name} style={{ animationDelay: i * 45 + "ms" }}>

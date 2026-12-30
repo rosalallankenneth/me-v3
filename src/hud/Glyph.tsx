@@ -22,6 +22,7 @@ const strokes = {
   close: "m5 5 14 14m0-14L5 19",
   lock: "M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3",
   code: "m7 6-6 6 6 6M17 6l6 6-6 6M14 3l-4 18",
+  ai: "M3 7l6 6-6 6m9 0h9M17 2q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5Z",
   window: "M2 4h20v16H2zM2 9h20M6 6.5h.2M9 6.5h.2M8 9v11",
   server: "M2 4h20v6H2zM2 14h20v6H2zM6 7h1m-1 10h1M15 7h4m-4 10h4",
   data: "M21 6a9 3 0 1 1-18 0 9 3 0 1 1 18 0ZM3 6v12a9 3 0 0 0 18 0V6M3 12a9 3 0 0 0 18 0",

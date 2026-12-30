@@ -58,10 +58,10 @@ export const projects: Project[] = [
       Overview: {
         sections: [
           {
-            text: "This enterprise workforce management platform brings scheduling, attendance, time tracking, tasks and approvals into one place. Teams can follow a shift from the initial schedule through to the hours recorded in operational reports.",
+            text: "This enterprise platform brings employee scheduling, attendance, time tracking, task management and approvals into one place. Teams can track work in progress and review the results in operational reports.",
           },
           {
-            text: "A shift can cross midnight, span time zones or receive updates from several people at once. The platform keeps those changes in sync, routes approvals by role and notifies people in real time. Interactive dashboards help teams explore the results.",
+            text: "The platform routes requests through multiple approval steps based on each person’s role. Real-time notifications keep teams informed as work changes, and interactive dashboards let them explore the records behind each summary.",
           },
         ],
       },
@@ -85,47 +85,67 @@ export const projects: Project[] = [
           },
         ],
       },
-      Technologies: [
-        "TypeScript",
-        "React",
-        "Next.js",
-        "Tailwind CSS",
-        "Zustand",
-        "NestJS",
-        "PostgreSQL",
-        "TypeORM",
-        "Redis",
-        "Socket.IO",
-      ],
+      Technologies: {
+        sections: [
+          { title: "Frontend", text: "Next.js App Router, React, TypeScript" },
+          {
+            title: "UI and styling",
+            text: "Tailwind CSS, shadcn/ui, Radix UI",
+          },
+          { title: "State management", text: "Zustand, React Context" },
+          { title: "Forms and validation", text: "React Hook Form, Zod" },
+          { title: "API calls and live updates", text: "Axios, Socket.IO" },
+          { title: "Dates and time zones", text: "Moment Timezone, date-fns" },
+          { title: "Data visualization", text: "Recharts" },
+          { title: "Backend", text: "Node.js, NestJS, REST APIs" },
+          { title: "Database", text: "PostgreSQL, TypeORM, SQL" },
+          {
+            title: "Caching and background jobs",
+            text: "Redis, Bull, NestJS Schedule",
+          },
+          {
+            title: "Testing",
+            text: "Vitest, React Testing Library, Jest, Supertest",
+          },
+          {
+            title: "Releases and monitoring",
+            text: "Docker, Bitbucket Pipelines, Sentry",
+          },
+        ],
+      },
       Engineering: {
         sections: [
           {
-            title: "Scheduling across time zones",
-            text: "An overnight shift starts on one date and ends on the next. Scheduling and time tracking account for the local time zone and the change of date when calculating how long an employee worked.",
+            title: "Shared frontend architecture",
+            text: "I designed reusable React components and custom hooks so the team could share interface patterns across scheduling, attendance and task management. Shared services use Axios interceptors to handle API requests consistently across the Next.js application.",
           },
           {
-            title: "Multi-step approvals",
-            text: "The interface uses each person’s permissions and the current approval step to determine which actions to show. Decisions in one workflow can affect what happens next in a related workflow.",
+            title: "Multi-step approvals and access control",
+            text: "A decision in one workflow can change which actions are available in another. The interface accounts for both the current approval step and the user’s role. NestJS guards and CASL enforce permissions on the server.",
           },
           {
-            title: "Real-time updates",
-            text: "Socket.IO delivers event-driven notifications and keeps activity changes in sync across open sessions. People can see updates as they happen without refreshing the page.",
-          },
-          {
-            title: "Concurrent activity and background jobs",
-            text: "PostgreSQL transactions and concurrency controls keep records consistent when several people update the same activity. The backend caches frequently used data and processes asynchronous jobs in the background.",
+            title: "Live activity updates",
+            text: "When one person updates an activity, others can see the change without refreshing their screens. NestJS gateways use Socket.IO to deliver activity updates and notifications to connected clients.",
           },
           {
             title: "Interactive reporting",
-            text: "Teams use advanced filters to narrow down operational data, explore trends in interactive dashboard charts and generate reports.",
+            text: "SQL joins and aggregations turn individual records into operational summaries. Teams can filter the data, compare trends in interactive charts built with Recharts and export reports.",
           },
           {
-            title: "Frontend architecture",
-            text: "Reusable React components provide a common UI across the Next.js application. Custom hooks share stateful behavior between screens, and application services centralize communication with the NestJS APIs.",
+            title: "Form validation and data quality",
+            text: "React Hook Form and Zod flag invalid entries in the browser. The NestJS API validates requests independently with class-validator. Time tracking also accounts for local time zones when calculating durations.",
           },
           {
-            title: "Testing and monitoring",
-            text: "The team combines automated frontend and backend tests with structured input validation and code reviews. Error monitoring helps developers investigate issues that surface in production.",
+            title: "Concurrent edits",
+            text: "When several people update the same activity, TypeORM transactions keep related database changes together. PostgreSQL row locks make competing writes wait until the transaction holding the lock finishes.",
+          },
+          {
+            title: "Scheduled work and retries",
+            text: "NestJS Schedule runs recurring tasks. Bull queues jobs in Redis so workers can process them outside the API request, delay execution or retry a failed job.",
+          },
+          {
+            title: "Regression testing and production support",
+            text: "The team tests user interactions with Vitest and React Testing Library and checks API behavior with Jest and Supertest. I investigated production issues and helped coordinate releases, with Sentry providing error reports for troubleshooting.",
           },
         ],
       },
@@ -319,30 +339,121 @@ export const projects: Project[] = [
   },
   {
     id: "metierpick",
-    title: "Metierpick",
-    caption: "2022 · Capstone",
+    title: profile.capstoneName,
+    caption: profile.capstoneCaption,
     category: "Personal",
-    status: "Unconfirmed",
+    status: "Released",
     draft: false,
     demo: profile.capstoneUrl,
+    gallery: [
+      {
+        title: "Enrollment map",
+        alt: "Map of Mindanao with provinces shaded by historical enrollment in Social Studies.",
+        desktop: "/projects/metierpick/desktop-map.jpg",
+        mobile: "/projects/metierpick/mobile-map.jpg",
+      },
+      {
+        title: "Student assessment",
+        alt: "Assessment questions with a five-point scale from Never to Always.",
+        desktop: "/projects/metierpick/desktop-assessment.jpg",
+        mobile: "/projects/metierpick/mobile-assessment.jpg",
+      },
+      {
+        title: "Suggested programs",
+        alt: "Three recommended college programs and an interactive map of Mindanao.",
+        desktop: "/projects/metierpick/desktop-results.jpg",
+        mobile: "/projects/metierpick/mobile-results.jpg",
+      },
+      {
+        title: "Program details",
+        alt: "Social Science Education program description and a button to explore its enrollment map.",
+        desktop: "/projects/metierpick/desktop-program.jpg",
+        mobile: "/projects/metierpick/mobile-program.jpg",
+      },
+      {
+        title: "Intelligence categories",
+        alt: "Illustrated guide to the eight intelligence categories covered by the assessment.",
+        desktop: "/projects/metierpick/desktop-traits.jpg",
+        mobile: "/projects/metierpick/mobile-traits.jpg",
+      },
+    ],
     details: {
       Overview: {
         sections: [
           {
-            text: "Metierpick helps secondary school students explore career paths based on their strengths in areas such as language, mathematics and visualization.",
+            text: "Metierpick helps students explore college programs that match their self-reported strengths. I led this undergraduate capstone project in 2022 and was its sole developer.",
+          },
+          {
+            text: "Students answer 80 questions based on Howard Gardner’s theory of multiple intelligences. A decision tree ensemble uses their strongest categories to suggest programs.",
+          },
+          {
+            text: "Students can select a recommendation to see how enrollment varied across Mindanao. The interactive map draws on historical records from the Philippine Commission on Higher Education (CHED).",
           },
           { title: "Capstone title", text: profile.capstone },
+        ],
+      },
+      Responsibilities: {
+        sections: [
+          {
+            title: profile.capstoneRole,
+            text: "I chose the technology stack, designed the application architecture and implemented the full student experience, from the questionnaire to the recommendation dashboard and enrollment map.",
+          },
+          {
+            title: "Assessment and recommendations",
+            text: "I built the questionnaire, wrote the scoring and ranking logic and integrated the classifier that turns a student’s highest-rated attributes into a shortlist of college programs.",
+          },
+          {
+            title: "Enrollment data and mapping",
+            text: "I processed 1,739 historical CHED enrollment records and matched them to provincial boundaries. I built an interactive map so students could compare enrollment for each recommended program.",
+          },
+          {
+            title: "Student accounts and results",
+            text: "I implemented sign-in and assessment history with Firebase. I also built the dashboard where students can revisit their scores, compare categories and read about recommended programs.",
+          },
+        ],
+      },
+      Technologies: {
+        sections: [
+          { title: "Frontend", text: "JavaScript, React, Material UI" },
+          { title: "State and routing", text: "Redux, React Router" },
+          { title: "Assessment", text: "SurveyJS" },
+          {
+            title: "Machine learning",
+            text: "Decision tree ensemble, information gain, entropy",
+          },
+          {
+            title: "Interactive maps",
+            text: "Leaflet, React Leaflet, GeoJSON, OpenStreetMap",
+          },
+          { title: "Charts", text: "Chart.js, react-chartjs-2" },
+          {
+            title: "Accounts and storage",
+            text: "Firebase Authentication, Cloud Firestore",
+          },
+          { title: "Deployment", text: "GitHub Pages" },
         ],
       },
       Engineering: {
         sections: [
           {
-            title: "Career recommendations",
-            text: "A decision tree uses students’ responses to identify their strongest attributes and suggest career paths to consider.",
+            title: "From 80 answers to eight scores",
+            text: "Ten questions contribute to each of eight intelligence categories. The scoring algorithm ranks all eight scores and passes the strongest attributes to the classifier. Students can compare all eight categories on their dashboard.",
           },
           {
-            title: "Enrollment map",
-            text: "The interactive map groups enrollment by location and college program. Students can compare how many people in different areas enrolled in programs related to their suggested careers.",
+            title: "Recommending college programs",
+            text: "The browser runs an ensemble of 10 decision trees trained on 278 college program mappings. Each tree uses information gain to choose which attribute to split on. The application combines the predictions and applies filtering rules to produce a shortlist.",
+          },
+          {
+            title: "Connecting recommendations to the map",
+            text: "The assessment determines which programs appear on the shortlist. When a student picks one, Redux shares that selection with the map, which filters the historical CHED records by program.",
+          },
+          {
+            title: "Mapping enrollment across Mindanao",
+            text: "I matched enrollment records from six regions to 27 provincial map features in GeoJSON. React Leaflet draws the boundaries over OpenStreetMap tiles and shades each area according to enrollment in the selected program.",
+          },
+          {
+            title: "Revisiting past assessments",
+            text: "Firebase Authentication identifies the signed-in student. Cloud Firestore stores each assessment and supports filtered, ordered queries so students can reopen earlier results and review the category breakdown in Chart.js.",
           },
         ],
       },

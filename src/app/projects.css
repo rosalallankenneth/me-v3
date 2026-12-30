@@ -408,17 +408,18 @@
   min-height: 0;
   align-items: stretch;
   padding: 0;
-  background: linear-gradient(180deg, #0c3d5655, #021421cc 90%);
+  /* Keep the bottom fade behind the text, even while the reader scrolls. */
+  background:
+    linear-gradient(transparent, #021421) bottom / 100% 1.4em no-repeat,
+    linear-gradient(180deg, #0c3d5655, #021421cc 90%);
 }
 .case[data-extended] .readout {
-  --copy-pad: clamp(1rem, 2.7dvh, 2rem);
-  container-type: scroll-state;
   overflow-y: auto;
   overscroll-behavior-y: contain;
   scrollbar-color: #48c9df #12455a55;
   scrollbar-width: thin;
   scrollbar-gutter: stable both-edges;
-  padding: var(--copy-pad) clamp(0.6rem, 2vw, 2rem);
+  padding: clamp(1rem, 2.7dvh, 2rem) clamp(0.6rem, 2vw, 2rem);
 }
 .case[data-extended] .readout:focus-visible {
   outline: 2px solid var(--aqua);
@@ -437,18 +438,6 @@
 }
 .project-copy > div + div {
   margin-top: 1.55em;
-}
-@container scroll-state(scrollable: bottom) {
-  .project-copy::after {
-    content: "";
-    display: block;
-    position: sticky;
-    bottom: calc(-1 * var(--copy-pad));
-    height: 1.4em;
-    margin-top: -1.4em;
-    background: linear-gradient(transparent, #021421);
-    pointer-events: none;
-  }
 }
 .project-copy h2 {
   color: var(--aqua);
@@ -475,9 +464,6 @@
 .stack-groups h2 {
   margin-bottom: 0.2em;
 }
-.project-copy.stack-groups::after {
-  content: none;
-}
 @media (orientation: portrait) {
   .case[data-extended] {
     inset-block: 3%;
@@ -499,7 +485,7 @@
     inset-block: 2%;
   }
   .case[data-extended] .readout {
-    --copy-pad: 0.75rem;
+    padding-block: 0.75rem;
   }
   .case[data-extended] .technologies {
     row-gap: 0.65em;
@@ -533,7 +519,7 @@
 .media-controls > span {
   color: var(--muted);
 }
-.media-controls dialog {
+.media-controls dialog:not(.project-gallery) {
   width: min(90vw, 75dvh, 42rem);
 }
 .media-controls article > svg,
@@ -543,11 +529,12 @@
   object-fit: contain;
   margin-top: 0.75em;
 }
-.media-controls dialog h2 {
+.media-controls dialog h2,
+.project-gallery h2 {
   font-size: 1.2rem;
   margin: 0;
 }
-.media-controls dialog.project-gallery {
+dialog.project-gallery {
   width: min(95vw, 1260px);
   height: min(94dvh, 64rem);
   max-height: 94dvh;
@@ -779,7 +766,7 @@
   .sample small {
     margin: 0.1em auto;
   }
-  .media-controls dialog {
+  .media-controls dialog:not(.project-gallery) {
     width: min(95vw, 94dvh);
   }
   .media-controls article > svg,

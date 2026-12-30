@@ -300,19 +300,24 @@
   margin-top: 0.65em;
 }
 .academic-actions {
+  container-type: inline-size;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: clamp(0.75rem, 2vw, 2rem);
   margin-top: 3.6dvh;
 }
-.degree-back {
+.degree-back,
+.academic-actions > button[aria-haspopup] {
   display: flex;
   align-items: center;
   gap: 0.4em;
   min-height: 44px;
   font-size: clamp(0.85rem, 1.12vw, 1.35rem);
   color: #b0cbdc;
+}
+.academic-actions > button[aria-haspopup] {
+  color: var(--aqua);
 }
 .academic-actions a.action {
   gap: 0.6em;
@@ -321,6 +326,30 @@
 }
 .academic-actions a.action:is(:hover, :focus-visible) svg {
   transform: translate(2px, -2px);
+}
+@container (max-width: 27rem) {
+  .degree-back {
+    justify-content: center;
+    width: 44px;
+  }
+  .degree-back span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .academic-actions a.action {
+    padding-inline: 0.75em;
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 0.85rem;
+  }
+}
+@container (max-width: 19rem) {
+  .academic-actions > button[aria-haspopup] svg {
+    display: none;
+  }
 }
 /* Contact */
 .contact-view {
@@ -523,9 +552,6 @@
   }
   .profile .credential svg {
     width: 18px;
-  }
-  .hud[data-section="skills"] .tools {
-    min-height: 10em;
   }
 }
 @media (max-height: 620px) and (orientation: landscape) {

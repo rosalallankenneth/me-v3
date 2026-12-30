@@ -5,6 +5,9 @@ export const profile = {
   city: "Ozamiz, Philippines",
   email: "allankennethrosal@gmail.com",
   campus: "Ozamiz, Misamis Occidental, Philippines",
+  capstoneName: "Metierpick",
+  capstoneCaption: "2022 · Capstone",
+  capstoneRole: "Project lead and sole developer",
   capstone:
     "Student Career Decision Support System with Dynamic Mapping using Decision Tree Algorithm",
   capstoneUrl: "https://rosalallankenneth.github.io/metierpick/" as const,

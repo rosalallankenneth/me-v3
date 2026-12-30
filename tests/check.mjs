@@ -1,7 +1,18 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 const url = process.env.HUD_URL ?? "http://127.0.0.1:3001/";
-const cadencePath = new URL("projects/cadence/", url).pathname;
+const galleries = {
+  cadence: {
+    title: "Cadence",
+    demo: "https://emom-app.vercel.app/",
+    images: ["overview", "log", "muscles", "activity"],
+  },
+  metierpick: {
+    title: "Metierpick",
+    demo: "https://rosalallankenneth.github.io/metierpick/",
+    images: ["map", "assessment", "results", "program", "traits"],
+  },
+};
 const sizes = [
   [320, 568],
   [375, 667],
@@ -35,6 +46,16 @@ const ids = [
   "red-tide",
   "metierpick",
 ];
+const headingCounts = {
+  "workforce-operations-platform": {
+    Overview: 0,
+    Responsibilities: 4,
+    Technologies: 12,
+    Engineering: 8,
+  },
+  cadence: { Overview: 0, Responsibilities: 5, Technologies: 9, Engineering: 6 },
+  metierpick: { Overview: 1, Responsibilities: 4, Technologies: 8, Engineering: 5 },
+};
 const captions = [
   "2024–Present",
   "2023–2024",
@@ -168,16 +189,43 @@ try {
     assert.equal(await capstone.count(), 0);
     await page.locator(".degree button").click();
     await inspect("capstone");
+    assert.equal(await page.locator(".degree h1").textContent(), "Metierpick");
+    assert.equal(
+      await page.locator(".academic-copy small").textContent(),
+      "Project lead and sole developer",
+    );
     assert.equal(
       await capstone.getAttribute("href"),
       "https://rosalallankenneth.github.io/metierpick/",
     );
     assert.equal(await capstone.getAttribute("target"), "_blank");
     await page.keyboard.press("Tab");
+    const screenshots = button("Screenshots");
+    assert.ok(await screenshots.evaluate((e) => e === document.activeElement));
+    await page.keyboard.press("Enter");
+    const preview = page.getByRole("dialog", { name: "Metierpick screenshots" });
+    const layout = width > height ? "desktop" : "mobile";
+    const galleryPath = new URL("projects/metierpick/", url).pathname;
+    const photo = preview.locator("img");
+    await photo.evaluate((img) => img.decode());
+    assert.equal(
+      await photo.getAttribute("src"),
+      galleryPath + layout + "-map.jpg",
+    );
+    await inspect("capstone gallery");
+    await page.keyboard.press("ArrowRight");
+    assert.equal(
+      await photo.getAttribute("src"),
+      galleryPath + layout + "-assessment.jpg",
+    );
+    await page.keyboard.press("Escape");
+    assert.ok(await screenshots.evaluate((e) => e === document.activeElement));
+    await page.keyboard.press("Tab");
     assert.ok(
       await capstone.evaluate((link) => link === document.activeElement),
     );
-    await page.locator(".degree button").click();
+    await button("Back to degree").click();
+    assert.equal(await screenshots.count(), 0);
     assert.equal(await capstone.count(), 0);
     await page.goBack();
     await page.locator(".credential:last-child:focus").waitFor();
@@ -237,7 +285,7 @@ try {
           return { top, width, height };
         }),
       );
-      assert.equal(targets.length, id === "metierpick" ? 2 : 4);
+      assert.equal(targets.length, 4);
       assert.ok(
         targets.every(
           ({ top, width, height }) =>
@@ -265,27 +313,12 @@ try {
             assert.ok(Math.abs(inset) <= 1);
           }
         }
-        if (
-          ["workforce-operations-platform", "metierpick", "cadence"].includes(
-            id,
-          )
-        ) {
+        if (headingCounts[id]) {
           assert.equal(await page.locator(".case-heading .optics").count(), 1);
           const reader = page.getByRole("region", { name: topic, exact: true });
           assert.equal(
             await reader.locator("h2").count(),
-            id === "cadence"
-              ? {
-                  Overview: 0,
-                  Responsibilities: 5,
-                  Technologies: 9,
-                  Engineering: 6,
-                }[topic]
-              : id === "metierpick"
-                ? topic === "Overview"
-                  ? 1
-                  : 2
-                : ({ Responsibilities: 4, Engineering: 7 }[topic] ?? 0),
+            headingCounts[id][topic],
           );
           const before = page.url();
           const bounds = await reader.evaluate((element) => {
@@ -322,33 +355,31 @@ try {
           await page.locator(".case .annotation").innerText(),
           /confidential/i,
         );
-      } else if (id === "cadence") {
-        assert.equal(
-          await page
-            .getByRole("link", { name: "Open app" })
-            .getAttribute("href"),
-          "https://emom-app.vercel.app/",
-        );
+      } else if (galleries[id]) {
+        const { title, demo, images } = galleries[id];
+        const path = new URL("projects/" + id + "/", url).pathname;
+        const app = page.getByRole("link", { name: "Open app" });
+        assert.equal(await app.getAttribute("href"), demo);
+        assert.equal(await app.getAttribute("target"), "_blank");
         assert.equal(await page.locator(".case .sample").count(), 0);
         const trigger = button("Screenshots");
         await trigger.click();
         const gallery = page.getByRole("dialog", {
-          name: "Cadence screenshots",
+          name: title + " screenshots",
         });
         const image = gallery.locator("img");
         const device = width > height ? "desktop" : "mobile";
         assert.equal(
           await image.getAttribute("src"),
-          cadencePath + device + "-overview.jpg",
+          path + device + "-" + images[0] + ".jpg",
         );
         await image.evaluate((e) => e.decode());
-        await inspect("Cadence gallery");
+        await inspect(title + " gallery");
         if (width === 390 || width === 1440) {
           for (const mode of ["Desktop", "Mobile"]) {
             await button(mode).click();
-            for (const name of ["overview", "log", "muscles", "activity"]) {
-              const src =
-                cadencePath + mode.toLowerCase() + "-" + name + ".jpg";
+            for (const name of images) {
+              const src = path + mode.toLowerCase() + "-" + name + ".jpg";
               await gallery
                 .locator('img[src="' + src + '"]')
                 .evaluate((e) => e.decode());
@@ -356,28 +387,23 @@ try {
                 await gallery.locator("a").getAttribute("href"),
                 src,
               );
-              await inspect(mode + " " + name);
+              await inspect(title + " " + mode + " " + name);
               await page.keyboard.press("ArrowRight");
             }
           }
           await button("Previous screenshot").click();
-          assert.match(await image.getAttribute("src"), /activity\.jpg$/);
+          assert.equal(
+            await image.getAttribute("src"),
+            path + "mobile-" + images.at(-1) + ".jpg",
+          );
           await button("Next screenshot").click();
-          assert.match(await image.getAttribute("src"), /overview\.jpg$/);
+          assert.equal(
+            await image.getAttribute("src"),
+            path + "mobile-" + images[0] + ".jpg",
+          );
         }
         await page.keyboard.press("Escape");
         assert.ok(await trigger.evaluate((e) => e === document.activeElement));
-      } else if (id === "metierpick") {
-        const demo = page.getByRole("link", { name: "Launch demo" });
-        assert.equal(
-          await demo.getAttribute("href"),
-          "https://rosalallankenneth.github.io/metierpick/",
-        );
-        assert.equal(await demo.getAttribute("target"), "_blank");
-        assert.equal(
-          await page.locator(".case .sample,.media-controls dialog").count(),
-          0,
-        );
       } else {
         assert.equal(await page.locator(".case a").count(), 0);
         assert.match(
@@ -392,7 +418,7 @@ try {
           assert.equal(await page.locator("dialog[open]").count(), 0);
         }
       }
-      if (production && id !== "cadence")
+      if (production && !galleries[id])
         assert.equal(
           await page.locator(".case .sample,.media-controls dialog").count(),
           0,
@@ -407,9 +433,12 @@ try {
       );
     }
     await section("skills");
+    const tabs = page.locator(".disciplines");
+    const initialTop = (await tabs.boundingBox()).y;
     for (const control of await page.locator(".disciplines button").all()) {
       await control.click();
       await inspect(await control.textContent());
+      assert.ok(Math.abs((await tabs.boundingBox()).y - initialTop) < 1);
       assert.ok((await page.locator(".tools li").count()) >= 2);
     }
     console.log(width + "x" + height + " checked");
@@ -487,8 +516,17 @@ try {
     "#skills",
   );
   assert.equal(await page.locator(".tools li").count(), 5);
+  await button("AI").click();
+  assert.equal(
+    await page.locator(".tools h2").textContent(),
+    "AI-assisted development",
+  );
+  assert.match(await page.locator(".tools").innerText(), /Claude[\s\S]*Codex/);
   await button("Learning").click();
-  assert.match(await page.locator(".tools").innerText(), /Currently learning/);
+  assert.equal(
+    await page.locator(".tools h2").textContent(),
+    "Continuously improving",
+  );
   console.log(
     "History, keyboard, dialog, motion toggle and rapid navigation checked",
   );
