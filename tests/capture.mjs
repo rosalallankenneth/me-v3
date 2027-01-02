@@ -90,17 +90,14 @@ async function record() {
   await page.waitForTimeout(980);
   await click(".credential:last-child");
   await click(".academic-copy button");
-  await click(".academic-copy button", 850);
+  await click(".degree-back", 850);
   await click(".menu-trigger", 850);
   await click("nav a[href='#projects']");
   await click(".posters a[data-project='workforce-operations-platform']");
   await click(".case .choices button:last-child", 820);
   await click(".back");
   await click("[data-project='red-tide']");
-  if (await page.locator(".media-controls>button").count()) {
-    await click(".media-controls>button");
-    await click("dialog[open] .close", 500);
-  }
+  await click(".case .choices button:last-child", 820);
   await click(".back");
   await click(".menu-trigger", 600);
   await click("nav a[href='#profile']");

@@ -314,28 +314,103 @@ export const projects: Project[] = [
   },
   {
     id: "red-tide",
-    title: "Red Tide",
+    title: "Red Tide — Menstrual Cycle & Wellness Tracker",
+    shortTitle: "Red Tide",
     caption: "2026–Present",
     category: "Personal",
     status: "In progress",
-    draft: true,
+    draft: false,
     details: {
-      Overview:
-        "A personal menstrual cycle tracking app with a mobile-first interface.",
-      Technologies: ["TypeScript", "Next.js", "NestJS", "PostgreSQL"],
+      Overview: {
+        sections: [
+          {
+            text: "Red Tide is a mobile-first journal for tracking menstrual cycles and daily well-being. People can record flow, symptoms, mood and sleep, then use the calendar to see how those observations change across cycles.",
+          },
+          {
+            text: "Red Tide Together lets someone invite a trusted partner, preview exactly what the partner will see and share selected entries in a read-only view. They can pause sharing or revoke access at any time.",
+          },
+          {
+            text: "The app installs on a phone’s home screen and syncs entries across devices. Users can set reminders, compare past cycles and choose which parts of their journal to include in a PDF report.",
+          },
+        ],
+      },
+      Responsibilities: {
+        sections: [
+          {
+            title: "Sole author and developer",
+            text: "I designed and built Red Tide independently. I chose the stack, designed the PostgreSQL schema and defined the API contract between the Next.js frontend and the NestJS backend.",
+          },
+          {
+            title: "Daily check-ins and analytics",
+            text: "I built the guided check-in, monthly and yearly calendars, and charts for cycle length, recurring symptoms and mood. I wrote the calculations that estimate the next period from the user’s history.",
+          },
+          {
+            title: "Partner sharing and privacy",
+            text: "I developed Red Tide Together, from invitations by link, code or QR code to sharing previews and permission checks. I also implemented authentication, personal data export, selective record deletion and account deletion.",
+          },
+          {
+            title: "Mobile experience",
+            text: "I built the installable web app, device registration and scheduled reminders. I designed a way for users to compare conflicting edits when they update the same journal entry on two devices.",
+          },
+          {
+            title: "Testing and recovery",
+            text: "I wrote unit, integration and end-to-end tests for the frontend and API. I also tested database recovery to check that restoring an older backup respects later decisions to revoke access.",
+          },
+        ],
+      },
+      Technologies: {
+        sections: [
+          { title: "Frontend", text: "Next.js 16, React 19, TypeScript" },
+          { title: "UI and motion", text: "Tailwind CSS 4, Radix UI, Motion, Vaul" },
+          { title: "Forms and validation", text: "React Hook Form, Zod" },
+          { title: "State and data fetching", text: "TanStack Query, Zustand" },
+          { title: "Charts and reports", text: "Recharts, custom React calendars, jsPDF" },
+          { title: "Backend", text: "Node.js, NestJS 11, Express, REST" },
+          { title: "API contracts", text: "OpenAPI 3.1, NestJS Swagger, Redocly CLI, Ajv" },
+          { title: "Database", text: "PostgreSQL, Prisma ORM 6, SQL, JSONB" },
+          { title: "Authentication", text: "Supabase Auth, Google OAuth, JWT, JOSE" },
+          { title: "PWA and notifications", text: "Service workers, Web Push API, VAPID" },
+          { title: "Automated testing", text: "Vitest, Playwright, Jest, Supertest" },
+          { title: "Development environment", text: "Docker, Docker Compose, pnpm" },
+        ],
+      },
+      Engineering: {
+        sections: [
+          {
+            title: "Renewing consent after an edit",
+            text: "Red Tide Together checks both the categories a partner can see and consent for each journal entry. If someone edits a shared symptom, the new value stays private until they approve sharing it again. A mood they shared in the same entry keeps its own permission.",
+          },
+          {
+            title: "Resolving edits across devices",
+            text: "Each save includes the version of the entry the user started editing. If another device has saved a newer version, the API rejects the stale update. The user can compare both versions, keep local edits or bring in newer values before saving again.",
+          },
+          {
+            title: "Interpreting incomplete records",
+            text: "A check-in marked symptom-free counts as an observation. A skipped question stays unknown. The charts show how much of each cycle was recorded, and the calendar distinguishes estimated period dates from recorded dates.",
+          },
+          {
+            title: "Keeping private entries out of the offline cache",
+            text: "The service worker handles app updates and leaves private journal responses out of its cache. The interface indicates when the device is offline. A separate demo mode stores only fictional entries locally.",
+          },
+          {
+            title: "Scheduling reminders",
+            text: "Background workers schedule check-ins and period reminders in the user’s time zone, respect quiet hours and track delivery across registered devices. Partner notifications also depend on current sharing permissions.",
+          },
+          {
+            title: "Building reports on the device",
+            text: "Users select a date range and choose among seven report sections. The browser generates the PDF with jsPDF, so someone can include cycle statistics and symptom patterns while leaving out personal notes.",
+          },
+          {
+            title: "Preserving revocations during recovery",
+            text: "An older backup can contain a partner connection that the user has since revoked. The recovery process reconciles sharing permissions before restoring access, and automated tests exercise that scenario.",
+          },
+          {
+            title: "Keeping the frontend and API in sync",
+            text: "The two repositories maintain matching OpenAPI definitions for 22 REST operations. Redocly validates the contract, Supertest exercises the API and Playwright tests the browser against the running backend.",
+          },
+        ],
+      },
     },
-    samples:
-      process.env.NODE_ENV === "development"
-        ? {
-            Overview: "A calendar shows an illustrative cycle at a glance.",
-            Responsibilities:
-              "Example scope includes prototyping touch interactions for calendar navigation.",
-            Technologies:
-              "An illustrative date picker uses native browser date inputs.",
-            Engineering:
-              "In a prototype, calendar entries use local dates to avoid shifts across time zones.",
-          }
-        : undefined,
   },
   {
     id: "metierpick",

@@ -54,6 +54,7 @@ const headingCounts = {
     Engineering: 8,
   },
   cadence: { Overview: 0, Responsibilities: 5, Technologies: 9, Engineering: 6 },
+  "red-tide": { Overview: 0, Responsibilities: 5, Technologies: 12, Engineering: 8 },
   metierpick: { Overview: 1, Responsibilities: 4, Technologies: 8, Engineering: 5 },
 };
 const captions = [
@@ -410,13 +411,7 @@ try {
           await page.locator(".media-controls").innerText(),
           /Demo pending/,
         );
-        if (!production) {
-          await button("Sample preview").click();
-          await inspect("preview " + id);
-          await page.keyboard.press("Escape");
-          await page.locator(".case").waitFor();
-          assert.equal(await page.locator("dialog[open]").count(), 0);
-        }
+        assert.equal(await page.locator(".media-controls button").count(), 0);
       }
       if (production && !galleries[id])
         assert.equal(

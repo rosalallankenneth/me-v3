@@ -50,6 +50,7 @@ try {
     const before = page.url();
     assert.equal(new URL(before).hash, "#projects/" + id);
     const publicTitle = {
+      "red-tide": "Red Tide — Menstrual Cycle & Wellness Tracker",
       "dental-benefits-intake": "Dental Benefits Intake",
       "reporting-interface": "Reporting Interface",
     }[id];
@@ -70,12 +71,18 @@ try {
           text,
           /Sample content|Sample preview|Illustration|IndexedDB|mock session/i,
         );
-      else if (
-        ["reporting-interface", "dental-benefits-intake", "red-tide"].includes(
-          id,
-        )
-      )
+      else if (["reporting-interface", "dental-benefits-intake"].includes(id))
         assert.match(text, /Sample content/i);
+      if (id === "red-tide") {
+        assert.doesNotMatch(text, /Sample content|Sample preview|Details pending review/i);
+        const expected = {
+          Overview: /Red Tide Together/,
+          Responsibilities: /Sole author and developer/i,
+          Technologies: /OpenAPI 3\.1/,
+          Engineering: /Renewing consent after an edit/i,
+        };
+        assert.match(text, expected[await tab.getAttribute("value")]);
+      }
     }
     await page.goBack();
     await page.locator(".archive").waitFor();
