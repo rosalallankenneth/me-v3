@@ -16,7 +16,9 @@ npm run dev
 
 Skip installation if dependencies are already present. The development server binds to loopback on port 3001. Use the compact current-section control to open the six-destination menu. Arrow keys move between sections or links in the open menu. Tab, Enter and Escape support keyboard navigation. Small screens also have previous and next controls. Use the motion toggle or system reduced-motion setting to stop ambient movement.
 
-The original projection field remains mounted. The timeline moves its marker between dated milestones. The degree seal branches into an illustrative decision tree. It represents neither an official seal nor the actual algorithm. Contact uses a mail link and local clipboard access with a manual fallback. No server receives messages.
+The original projection field remains mounted. The timeline moves its marker between dated milestones. The degree seal branches into an illustrative decision tree. It represents neither an official seal nor the actual algorithm.
+
+In Contact, **Email me** opens a form that sends the visitor’s name, email, subject and message directly to Formspree. The public form URL is `contactEndpoint` in `src/content/profile.ts`. Configure the destination inbox in Formspree. The address in the dialog opens a mail app, and **Copy email** offers manual selection if clipboard access fails. Browser tests intercept Formspree requests, so they exercise validation, retries and success without sending email.
 
 ## Content and privacy
 

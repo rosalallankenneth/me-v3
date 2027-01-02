@@ -85,8 +85,6 @@
 #destinations {
   width: min(94vw, 33rem);
   margin: auto;
-}
-#destinations[open] {
   animation: none;
   background: transparent;
   padding: 0;
@@ -131,6 +129,7 @@
   isolation: isolate;
   padding: 1px;
   overflow: clip;
+  clip-path: inset(0);
 }
 .menu-panel::before {
   content: "";
@@ -194,7 +193,10 @@
 @media (prefers-reduced-motion: no-preference) {
   .hud:not([data-paused]) #destinations[open] {
     &::backdrop {
-      animation: menu-dim 260ms ease-out;
+      transition: opacity 260ms ease-out;
+      @starting-style {
+        opacity: 0;
+      }
     }
     &::before {
       content: "";
@@ -202,10 +204,18 @@
     }
     .menu-panel {
       --reveal: 360ms 90ms cubic-bezier(0.24, 0.55, 0.28, 1);
-      animation: menu-open var(--reveal) backwards;
+      transition: clip-path var(--reveal);
+      @starting-style {
+        clip-path: inset(var(--start) 0 var(--end));
+      }
     }
     .menu-panel::after {
-      animation: menu-scan var(--reveal);
+      transform: translateY(calc(var(--end) - 50%));
+      transition: transform var(--reveal);
+      animation: menu-scan 360ms 90ms linear;
+      @starting-style {
+        transform: translateY(calc(var(--start) - 50%));
+      }
     }
     nav a {
       --delay: 190ms;
@@ -225,13 +235,38 @@
       transform-origin: left;
     }
   }
+  /* Release focus immediately and keep only the projection in the top layer. */
+  .hud:not([data-paused]) #destinations:not([open]) {
+    pointer-events: none;
+    interactivity: inert;
+    transition: display 280ms allow-discrete, overlay 280ms allow-discrete;
+    &::backdrop {
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 240ms ease-out, display 280ms allow-discrete,
+        overlay 280ms allow-discrete;
+    }
+    .menu-panel {
+      --retract: 210ms cubic-bezier(0.55, 0, 0.72, 0.45);
+      clip-path: inset(var(--start) 0 var(--end));
+      transition: clip-path var(--retract);
+    }
+    .menu-panel::after {
+      transform: translateY(calc(var(--start) - 50%));
+      transition: transform var(--retract);
+      animation: menu-return 210ms ease-out;
+    }
+    nav a {
+      opacity: 0;
+      transition: opacity 155ms ease-in;
+    }
+    &::before {
+      content: "";
+      animation: menu-retract 160ms 120ms ease-in both;
+    }
+  }
   [data-hidden] #destinations::backdrop {
     animation-play-state: paused !important;
-  }
-}
-@keyframes menu-dim {
-  from {
-    opacity: 0;
   }
 }
 @keyframes menu-beam {
@@ -248,25 +283,31 @@
     opacity: 0;
   }
 }
-@keyframes menu-open {
-  from {
-    clip-path: inset(var(--start) 0 var(--end));
+@keyframes menu-scan {
+  from, 70% {
+    opacity: 1;
   }
   to {
-    clip-path: inset(0);
+    opacity: 0;
   }
 }
-@keyframes menu-scan {
-  from {
-    transform: translateY(calc(var(--start) - 50%));
+@keyframes menu-return {
+  25%, to {
     opacity: 1;
   }
-  70% {
-    opacity: 1;
+}
+@keyframes menu-retract {
+  from {
+    opacity: 0;
+    transform: scaleY(1);
+  }
+  45% {
+    opacity: 0.9;
+    transform: scaleY(1);
   }
   to {
-    transform: translateY(calc(var(--end) - 50%));
     opacity: 0;
+    transform: scaleY(0);
   }
 }
 @keyframes menu-light {

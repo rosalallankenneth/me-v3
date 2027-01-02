@@ -73,10 +73,13 @@ page.on("console", (msg) => {
 });
 page.setDefaultTimeout(4500);
 const button = (name) => page.getByRole("button", { name, exact: true });
-const menuAnimation = () =>
-  page
-    .locator(".menu-panel")
-    .evaluate((panel) => getComputedStyle(panel).animationName);
+const menu = page.locator("#destinations");
+const menuSweep = () =>
+  menu.locator(".menu-panel").evaluate((panel) =>
+    panel.getAnimations().some(
+      (animation) => animation.transitionProperty === "clip-path",
+    ),
+  );
 async function section(name) {
   await page.locator(".menu-trigger").click();
   await page.locator("nav a[href='#" + name + "']").click();
@@ -163,8 +166,9 @@ try {
     await inspect("profile");
     await page.locator(".menu-trigger").click();
     await inspect("menu");
-    assert.equal(await menuAnimation(), "none");
+    assert.equal(await menuSweep(), false);
     await page.keyboard.press("Escape");
+    assert.equal(await menu.isVisible(), false);
     assert.equal(
       await page.locator(".profile dialog, .credential em").count(),
       0,
@@ -233,6 +237,22 @@ try {
     await page.locator(".profile-actions .secondary").click();
     await page.locator(".contact-view").waitFor();
     await inspect("contact");
+    await button("Email me").click();
+    const form = page.getByRole("dialog", { name: "Email Allan" });
+    await inspect("email form");
+    assert.equal(await form.locator("input[name=name]:focus").count(), 1);
+    const fits = await form.evaluate((panel) => {
+      const fields = panel.querySelectorAll("input:not([hidden]), textarea");
+      const bounds = panel.getBoundingClientRect();
+      return Array.from(fields).every((field) => {
+        const box = field.getBoundingClientRect();
+        return box.height >= 44 && box.left >= bounds.left &&
+          box.right <= bounds.right && box.bottom <= bounds.bottom;
+      });
+    });
+    assert.ok(fits, "Contact inputs fit the dialog at " + width + "x" + height);
+    await page.keyboard.press("Escape");
+    assert.ok(await button("Email me").evaluate((e) => e === document.activeElement));
     await page.goBack();
     await page.locator(".profile-actions .secondary:focus").waitFor();
     await page.locator(".profile-actions .primary").click();
@@ -462,19 +482,32 @@ try {
   const trigger = page.locator(".menu-trigger");
   await button("Pause motion").waitFor();
   await trigger.click();
-  assert.equal(await menuAnimation(), "menu-open");
+  assert.ok(await menuSweep());
   assert.equal(
     await page.locator("#destinations a[aria-current]:focus").count(),
     1,
   );
+  await menu.evaluate((dialog) =>
+    Promise.all(dialog.getAnimations({ subtree: true }).map((a) => a.finished)),
+  );
   await page.keyboard.press("Escape");
+  assert.equal(await menu.evaluate((d) => d.open), false);
+  assert.ok(await menuSweep(), "Menu retracts after Escape");
+  assert.equal(await menu.evaluate((d) => getComputedStyle(d).pointerEvents), "none");
+  // Reopening during the exit must cancel it and keep the menu usable.
   await trigger.click();
   await button("Close menu").click();
   await page.locator(".menu-trigger:focus").waitFor();
+  await menu.waitFor({ state: "hidden" });
+  await trigger.click();
+  await page.mouse.click(12, 12);
+  await menu.waitFor({ state: "hidden" });
+  await page.locator(".menu-trigger:focus").waitFor();
   await button("Pause motion").click();
   await trigger.click();
-  assert.equal(await menuAnimation(), "none");
+  assert.equal(await menuSweep(), false);
   await page.keyboard.press("Escape");
+  assert.equal(await menu.isVisible(), false);
   await page.waitForTimeout(500);
   assert.equal(
     await page.evaluate(() =>

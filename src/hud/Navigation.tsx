@@ -162,10 +162,11 @@ export function Navigation({ section, motion }: Props) {
             const menu = dialog.current;
             if (!menu) return;
             const trigger = event.currentTarget.getBoundingClientRect();
+            // Set the sweep direction before showModal computes the starting style.
+            const rise = trigger.top >= window.innerHeight / 2;
+            menu.toggleAttribute("data-rise", rise);
             menu.showModal();
             const panel = menu.getBoundingClientRect();
-            const rise = trigger.top >= panel.bottom;
-            menu.toggleAttribute("data-rise", rise);
             const gap = rise
               ? trigger.top - panel.bottom
               : panel.top - trigger.bottom;

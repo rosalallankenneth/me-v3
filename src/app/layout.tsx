@@ -8,6 +8,7 @@ import "./compact.css";
 import "./phase-two.css";
 import "./projects.css";
 import "./navigation.css";
+import "./contact.css";
 import "./reflow.css";
 import { profile } from "@/content/profile";
 

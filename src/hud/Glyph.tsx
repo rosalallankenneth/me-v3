@@ -13,6 +13,9 @@ const strokes = {
   projects: "M2 5h8l2 3h10v12H2ZM2 11h20",
   education: "M1 9 12 4l11 5-11 5ZM6 12v5q6 5 12 0v-5m4-2v7",
   contact: "M2 5h20v14H2ZM2 6l10 8L22 6",
+  copy: "M8 8h13v13H8zM16 5V3H3v13h2",
+  download: "M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",
+  check: "m4 12 5 5L20 6",
   skills: "m12 2 10 5-10 5L2 7ZM2 12l10 5 10-5M2 17l10 5 10-5",
   location:
     "M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z",

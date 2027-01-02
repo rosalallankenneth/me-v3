@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { chromium } from "playwright";
 const url = process.env.HUD_URL ?? "http://127.0.0.1:3001/";
 const production = process.env.HUD_PRODUCTION === "1";
@@ -120,14 +121,94 @@ try {
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
   await page.locator(".contact-view").waitFor();
+  const resume = page.getByRole("link", { name: /Download résumé PDF/i });
+  const filename = "Allan-Kenneth-Rosal-Resume.pdf";
+  const expected = new URL("resume/" + filename, url);
+  assert.equal(await resume.getAttribute("href"), expected.pathname);
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    resume.click(),
+  ]);
+  assert.equal(download.suggestedFilename(), filename);
+  assert.deepEqual(
+    await readFile(await download.path()),
+    await readFile("public/resume/" + filename),
+  );
+  assert.equal(new URL(page.url()).hash, "#contact");
   const address = await page.locator(".address").textContent();
+  const copy = page.getByRole("button", { name: "Copy email" });
+  const compose = page.getByRole("button", { name: "Email me" });
+  const panel = page.getByRole("dialog", { name: "Email Allan" });
+  const requests = [];
+  let release;
+  const waiting = new Promise((resolve) => { release = resolve; });
+  await page.route("https://formspree.io/**", async (route) => {
+    requests.push(route.request());
+    if (requests.length === 1) {
+      await waiting;
+      await route.fulfill({ status: 429, json: { errors: [{}] } });
+    } else if (requests.length === 2) {
+      await route.abort();
+    } else {
+      await route.fulfill({ json: { ok: true } });
+    }
+  });
+  await compose.click();
   assert.equal(
-    await page.locator(".direct a").getAttribute("href"),
+    await panel.locator("a").getAttribute("href"),
     "mailto:" + address,
   );
+  const send = panel.getByRole("button", { name: "Send message" });
+  const message = panel.getByLabel("Message", { exact: true });
+  await send.click();
+  assert.equal(await panel.locator("input:invalid, textarea:invalid").count(), 4);
+  await panel.getByLabel("Your name").fill("Sam Doe");
+  await panel.getByLabel("Your email").fill("invalid");
+  await panel.getByLabel("Subject").fill("Test subject");
+  await message.fill("   ");
+  await send.click();
+  assert.equal(await panel.locator("input:invalid, textarea:invalid").count(), 2);
+  assert.equal(requests.length, 0);
+  await panel.getByLabel("Your email").fill("sam@example.com");
+  await message.fill("Test draft");
+  await page.keyboard.press("ArrowLeft");
+  assert.equal(new URL(page.url()).hash, "#contact");
+  await page.keyboard.press("Escape");
+  await compose.click();
+  assert.equal(await message.inputValue(), "Test draft");
+  await send.click();
+  await panel.getByText("Sending…").waitFor();
+  assert.ok(await panel.locator("[type=submit]").isDisabled());
+  release();
+  await panel.getByText(/Too many requests/).waitFor();
+  await send.click();
+  await panel.getByText(/confirm delivery/).waitFor();
+  assert.equal(await message.inputValue(), "Test draft");
+  await send.click();
+  await panel.getByText("Message sent").waitFor();
+  assert.equal(requests.length, 3);
+  const request = requests[2];
+  assert.equal(request.url(), "https://formspree.io/f/mgaybapo");
+  assert.equal(request.method(), "POST");
+  assert.equal(request.headers().accept, "application/json");
+  const body = await new Response(request.postDataBuffer(), {
+    headers: { "Content-Type": request.headers()["content-type"] },
+  }).formData();
+  assert.deepEqual(Object.fromEntries(body), {
+    _gotcha: "", name: "Sam Doe", email: "sam@example.com",
+    subject: "Test subject", message: "Test draft",
+  });
+  await panel.getByRole("button", { name: "Close email form" }).click();
+  await compose.click();
+  assert.equal(await message.inputValue(), "");
+  await page.keyboard.press("Escape");
   await page.context().grantPermissions(["clipboard-write", "clipboard-read"]);
-  await page.locator(".direct button").click();
+  const width = (await copy.boundingBox()).width;
+  await copy.click();
   await page.getByText("Email copied").waitFor();
+  assert.equal(await copy.innerText(), "COPIED");
+  assert.equal((await copy.boundingBox()).width, width);
+  await page.locator(".copy-address[data-copied]").waitFor({ state: "detached" });
   assert.equal(
     await page.evaluate(() => navigator.clipboard.readText()),
     address,
@@ -138,7 +219,7 @@ try {
       configurable: true,
     }),
   );
-  await page.locator(".direct button").click();
+  await copy.click();
   await page.getByText(/selected address manually/).waitFor();
   assert.equal(await page.evaluate(() => getSelection().toString()), address);
   assert.deepEqual(errors, []);

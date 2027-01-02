@@ -1,10 +1,11 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { career } from "@/content/career";
 import { profile } from "@/content/profile";
-import { resolveProject } from "@/content/projects";
+import { projectAsset, resolveProject } from "@/content/projects";
 import { AcademicArt, Signal } from "@/hud/Illustrations";
 import { Glyph } from "@/hud/Glyph";
 import { ProjectGallery } from "./ProjectGallery";
+import { ContactForm } from "./ContactForm";
 
 export function Experience() {
   const [index, setIndex] = useState(1);
@@ -106,13 +107,20 @@ export function Education() {
 
 export function Contact() {
   const email = useRef<HTMLParagraphElement>(null);
+  const reset = useRef<number | undefined>(undefined);
   const [result, setResult] = useState("");
+  const copied = result === "Email copied";
+  useEffect(() => () => window.clearTimeout(reset.current), []);
   async function copy() {
     try {
       await navigator.clipboard.writeText(profile.email);
+      if (!email.current) return;
+      window.clearTimeout(reset.current);
       setResult("Email copied");
+      reset.current = window.setTimeout(() => setResult(""), 2400);
     } catch {
       if (!email.current) return;
+      window.clearTimeout(reset.current);
       const range = document.createRange();
       range.selectNodeContents(email.current);
       const selection = window.getSelection();
@@ -131,15 +139,25 @@ export function Contact() {
         {profile.email}
       </p>
       <div className="direct">
-        <a className="action" href={"mailto:" + profile.email}>
-          <Glyph name="contact" size={18} />
-          Email me
-        </a>
-        <button className="action" onClick={copy}>
-          Copy email
+        <ContactForm />
+        <button
+          className="action copy-address"
+          aria-label="Copy email"
+          data-copied={copied || undefined}
+          onClick={copy}
+        >
+          <Glyph name={copied ? "check" : "copy"} size={18} />
+          <span aria-hidden="true">{copied ? "Copied" : "Copy email"}</span>
         </button>
       </div>
-      <p role="status">{result}</p>
+      <a className="resume-link" href={projectAsset(profile.resume)} download>
+        <Glyph name="download" size={18} />
+        Download résumé
+        <span>PDF</span>
+      </a>
+      <p role="status">
+        <span className={copied ? "sr-only" : undefined}>{result}</span>
+      </p>
     </div>
   );
 }

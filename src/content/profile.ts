@@ -4,6 +4,8 @@ export const profile = {
   location: "Philippines",
   city: "Ozamiz, Philippines",
   email: "allankennethrosal@gmail.com",
+  resume: "/resume/Allan-Kenneth-Rosal-Resume.pdf",
+  contactEndpoint: "https://formspree.io/f/mgaybapo",
   campus: "Ozamiz, Misamis Occidental, Philippines",
   capstoneName: "Metierpick",
   capstoneCaption: "2022 · Capstone",
